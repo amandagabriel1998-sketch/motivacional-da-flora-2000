@@ -352,7 +352,8 @@
     border: 2px solid var(--win-shadow);
   }
   canvas#cardCanvas {
-    max-width: 100%;
+    width: 100%;
+    max-width: 460px;
     height: auto;
     border: 2px solid #222;
     background: #fff;
@@ -603,7 +604,7 @@
           </div>
 
           <div class="canvas-wrap" id="cardWrap">
-            <canvas id="cardCanvas" width="760" height="460"></canvas>
+            <canvas id="cardCanvas" width="1080" height="1080"></canvas>
           </div>
           <div class="text-preview" id="textPreview"></div>
 
@@ -628,7 +629,7 @@
 
           <div class="action-bar">
             <button class="win-btn primary" type="button" id="copyBtn">Copiar Texto</button>
-            <button class="win-btn pink" type="button" id="downloadBtn">Baixar Cartão (.PNG)</button>
+            <button class="win-btn pink" type="button" id="downloadBtn">Baixar Post Instagram (.PNG 1080×1080)</button>
             <button class="win-btn" type="button" id="retryBtn">Retentar Operação</button>
           </div>
         </div>
@@ -1033,119 +1034,114 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction }) {
   const canvas = el("cardCanvas");
   const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
   const tplKey = el("templateSelect").value;
   const tpl = TEMPLATES[tplKey];
 
-  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  const grad = ctx.createLinearGradient(0, 0, W, H);
   grad.addColorStop(0, tpl.bg1);
   grad.addColorStop(1, tpl.bg2);
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, W, H);
 
   // Creative faded background meme watermark
   const activeImg = userMemeImgs[currentUserMemeIdx] || imageCache[memeKey];
   if (memePack && activeImg && activeImg.complete && activeImg.naturalWidth > 0) {
-    const bgImg = activeImg;
     ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.drawImage(bgImg, -20, -20, 320, 320);
-    ctx.drawImage(bgImg, canvas.width - 280, canvas.height - 280, 300, 300);
-    ctx.drawImage(bgImg, canvas.width / 2 - 120, canvas.height / 2 - 120, 240, 240);
+    ctx.globalAlpha = 0.14;
+    ctx.drawImage(activeImg, -40, -40, 460, 460);
+    ctx.drawImage(activeImg, W - 420, H - 420, 460, 460);
+    ctx.drawImage(activeImg, W / 2 - 220, H / 2 - 220, 440, 440);
     ctx.restore();
   }
 
   // Border frame
   ctx.strokeStyle = tpl.accent;
-  ctx.lineWidth = 8;
-  ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+  ctx.lineWidth = 14;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
 
   // Inner box
   ctx.fillStyle = tpl.box;
-  ctx.fillRect(38, 38, canvas.width - 76, canvas.height - 76);
+  ctx.fillRect(54, 54, W - 108, H - 108);
 
-  // Header badge
+  // Header badge (centered)
   ctx.fillStyle = tpl.accent;
-  ctx.fillRect(58, 56, 290, 34);
+  const badgeW = 460;
+  const badgeX = (W - badgeW) / 2;
+  ctx.fillRect(badgeX, 88, badgeW, 50);
   ctx.fillStyle = tplKey === "meme" ? "#111" : "#fff";
-  ctx.font = "bold 15px Arial, sans-serif";
-  ctx.fillText(catName.toUpperCase() + (state.advanced ? " • " + shift.toUpperCase() : ""), 70, 79);
+  ctx.font = "bold 22px Arial, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(catName.toUpperCase() + (state.advanced ? " • " + shift.toUpperCase() : ""), W / 2, 121);
 
   // Recipient
   ctx.fillStyle = tpl.text;
-  ctx.font = "bold 19px Arial, sans-serif";
-  ctx.fillText(`Para: ${name} (${sector})`, 58, 126);
+  ctx.font = "bold 28px Arial, sans-serif";
+  ctx.fillText(`Para: ${name} (${sector})`, W / 2, 188);
 
   // Divider
   ctx.strokeStyle = tpl.accent;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(58, 142);
-  ctx.lineTo(canvas.width - 58, 142);
+  ctx.moveTo(110, 214);
+  ctx.lineTo(W - 110, 214);
   ctx.stroke();
 
-  // If meme image exists, reserve space on the right
-  const hasMeme = Boolean(memePack && (userMemeImgs[currentUserMemeIdx] || imageCache[memeKey]));
-  const textMaxW = hasMeme ? canvas.width - 310 : canvas.width - 116;
-
-  // Phrase
+  // Phrase (centered, big & readable for Instagram feed / WhatsApp)
   ctx.fillStyle = tpl.text;
-  ctx.font = "bold 22px Georgia, serif";
-  const count = wrapText(ctx, `“${phrase}”`, 58, 186, textMaxW, 31);
+  ctx.font = "bold 36px Georgia, serif";
+  const count = wrapText(ctx, `“${phrase}”`, W / 2, 278, W - 200, 48);
 
-  let nextY = 194 + count * 31;
+  const afterTextY = 286 + count * 48;
 
-  // Tilted Polaroid meme sticker on the right with masking tape
+  // Big centered tilted Polaroid meme sticker with masking tape
+  const hasMeme = Boolean(memePack && activeImg);
   if (hasMeme) {
-    const img = userMemeImgs[currentUserMemeIdx] || imageCache[memeKey];
     const drawPolaroid = () => {
       ctx.save();
-      ctx.translate(canvas.width - 148, 248);
-      ctx.rotate(0.065);
+      const centerY = Math.max(afterTextY + 215, 650);
+      ctx.translate(W / 2, Math.min(centerY, 690));
+      ctx.rotate(-0.035);
       // Drop shadow
       ctx.shadowColor = "rgba(0,0,0,0.45)";
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetX = 4;
-      ctx.shadowOffsetY = 6;
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetX = 6;
+      ctx.shadowOffsetY = 10;
       // White Polaroid frame
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-90, -96, 180, 206);
+      ctx.fillRect(-195, -195, 390, 415);
       ctx.shadowColor = "transparent";
       // Meme photo
-      ctx.drawImage(img, -78, -84, 156, 156);
-      // Polaroid caption
-      ctx.fillStyle = "#111";
-      ctx.font = "bold 11px Arial, sans-serif";
-      ctx.textAlign = "center";
-      // Legenda da Polaroid removida para manter o foco na imagem
+      ctx.drawImage(activeImg, -172, -172, 344, 344);
       // Masking tape strip on top
-      ctx.rotate(-0.08);
-      ctx.fillStyle = "rgba(255, 242, 170, 0.85)";
-      ctx.fillRect(-34, -106, 68, 20);
+      ctx.rotate(0.06);
+      ctx.fillStyle = "rgba(255, 242, 170, 0.88)";
+      ctx.fillRect(-66, -214, 132, 34);
       ctx.restore();
-      ctx.textAlign = "left";
     };
-    if (img.complete && img.naturalWidth > 0) {
+    if (activeImg.complete && activeImg.naturalWidth > 0) {
       drawPolaroid();
     } else {
-      img.onload = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
+      activeImg.onload = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
     }
   }
 
-  // Meme Reaction Badge removido a pedido do usuário
-
+  // Optional inside joke
   if (state.advanced && joke) {
     ctx.fillStyle = tpl.text;
-    ctx.font = "italic 16px Arial, sans-serif";
-    ctx.fillText(`PS: ${joke}`, 58, Math.min(nextY + 12, canvas.height - 106));
+    ctx.font = "italic 24px Arial, sans-serif";
+    ctx.fillText(`PS: ${joke}`, W / 2, 922);
   }
 
-  // Stickers + footer
-  ctx.font = "28px Arial, sans-serif";
-  ctx.fillText(stickers, 58, canvas.height - 76);
+  // Stickers + footer signature
+  ctx.font = "40px Arial, sans-serif";
+  ctx.fillText(stickers, W / 2, 965);
 
   ctx.fillStyle = tpl.text;
-  ctx.font = "bold 13px Courier New, monospace";
-  ctx.fillText("Simulador de Afeto da Enfermagem 2000™", canvas.width - 365, canvas.height - 74);
+  ctx.font = "bold 18px Courier New, monospace";
+  ctx.fillText("Simulador de Afeto da Enfermagem 2000™", W / 2, 1002);
+  ctx.textAlign = "left";
 }
 
 function loadHistory() {
