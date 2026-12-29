@@ -785,10 +785,10 @@ const STICKERS = {
 };
 
 const TEMPLATES = {
-  meme: { bg1: "#122452", bg2: "#2c5aa0", text: "#ffffff", box: "rgba(0,0,0,0.45)", accent: "#ffd43b" },
-  tia: { bg1: "#ffe8f2", bg2: "#fff6cc", text: "#4a1130", box: "rgba(255,255,255,0.85)", accent: "#c2185b" },
+  meme: { bg1: "#122452", bg2: "#2c5aa0", text: "#ffffff", box: "rgba(0,0,0,0.68)", accent: "#ffd43b" },
+  tia: { bg1: "#ffe8f2", bg2: "#fff6cc", text: "#4a1130", box: "rgba(255,255,255,0.93)", accent: "#c2185b" },
   prontuario: { bg1: "#e8f5f5", bg2: "#ffffff", text: "#0c3538", box: "rgba(255,255,255,0.95)", accent: "#00695c" },
-  receituario: { bg1: "#f9f6ee", bg2: "#efe6d0", text: "#1e293b", box: "rgba(255,255,255,0.9)", accent: "#1d4ed8" }
+  receituario: { bg1: "#f9f6ee", bg2: "#efe6d0", text: "#1e293b", box: "rgba(255,255,255,0.95)", accent: "#1d4ed8" }
 };
 
 const MEME_PACKS = {
@@ -1028,7 +1028,9 @@ function wrapTextBig(ctx, text, x, y, maxWidth, lineHeight) {
   }
   if (line) out.push(line);
   out.forEach((l, i) => {
-    ctx.strokeText(l, x, y + i * lineHeight);
+    if (ctx.lineWidth > 0) {
+      ctx.strokeText(l, x, y + i * lineHeight);
+    }
     ctx.fillText(l, x, y + i * lineHeight);
   });
   return out.length;
@@ -1109,21 +1111,28 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
   ctx.lineTo(W - 110, 214);
   ctx.stroke();
 
-  // Phrase in GIANT "MEME DE TIA" style (uppercase, thick outline, shadow)
+  // Ultra-readable classic meme typography (sharp, crisp, high contrast)
   ctx.save();
-  ctx.font = "900 46px 'Impact', 'Arial Black', Arial, sans-serif";
+  ctx.font = "900 42px 'Arial Black', 'Impact', Arial, sans-serif";
   ctx.lineJoin = "round";
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = tplKey === "meme" ? "#000000" : "#ffffff";
-  ctx.fillStyle = tplKey === "meme" ? "#ffe600" : tpl.accent;
-  ctx.shadowColor = "rgba(0,0,0,0.45)";
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetX = 4;
-  ctx.shadowOffsetY = 5;
-  const count = wrapTextBig(ctx, phrase, W / 2, 276, W - 180, 56);
+  ctx.miterLimit = 2;
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+
+  if (tplKey === "meme") {
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#ffffff";
+  } else {
+    ctx.lineWidth = 0;
+    ctx.strokeStyle = "transparent";
+    ctx.fillStyle = tpl.text;
+  }
+
+  const count = wrapTextBig(ctx, phrase, W / 2, 272, W - 180, 54);
   ctx.restore();
 
-  const afterTextY = 288 + count * 56;
+  const afterTextY = 284 + count * 54;
 
   // Big centered tilted Polaroid meme sticker with masking tape
   const hasMeme = Boolean(memePack && activeImg);
@@ -1134,7 +1143,7 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
       ctx.translate(W / 2, Math.min(centerY, 690));
       ctx.rotate(-0.035);
       // Drop shadow
-      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowColor = "rgba(0,0,0,0.68)";
       ctx.shadowBlur = 22;
       ctx.shadowOffsetX = 6;
       ctx.shadowOffsetY = 10;
