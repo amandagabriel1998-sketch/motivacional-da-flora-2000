@@ -600,11 +600,11 @@
               <option value="receituario">WordArt Dourado 3D (Retro)</option>
             </select>
           </label>
-          <label>Emojis:
+          <label>Qtd. de Memes:
             <select id="stickerSelect">
-              <option value="0">Poucos</option>
-              <option value="1" selected>Médio</option>
-              <option value="2">Vários</option>
+              <option value="3" selected>3 figurinhas / memes</option>
+              <option value="4">4 memes</option>
+              <option value="5">5 memes</option>
             </select>
           </label>
           <button class="win-btn" type="button" id="otherPhraseBtn">Outras frases</button>
@@ -1284,16 +1284,40 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     };
 
     const drawBoth = () => {
-      const size = 340;
-      const baseY = Math.min(Math.max(afterTextY + 18, 500), 545);
-      // Left meme
-      if (activeImg.complete && activeImg.naturalWidth > 0) {
-        drawFeathered(activeImg, 120, baseY, size);
+      const memeCount = Math.max(3, Math.min(5, parseInt(el("stickerSelect").value, 10) || 3));
+      const picks = [];
+      for (let i = 0; i < memeCount; i++) {
+        picks.push(userMemeImgs[(currentUserMemeIdx + i * 5) % userMemeImgs.length]);
       }
-      // Right meme (slightly staggered for a playful collage feel)
-      if (secondImg && secondImg.complete && secondImg.naturalWidth > 0) {
-        drawFeathered(secondImg, W - 120 - size, baseY + 28, size);
-      }
+
+      const layouts = {
+        3: [
+          { x: 75, y: Math.min(Math.max(afterTextY + 16, 495), 540), s: 300 },
+          { x: W - 375, y: Math.min(Math.max(afterTextY + 16, 495), 540), s: 300 },
+          { x: (W - 280) / 2, y: Math.min(Math.max(afterTextY + 115, 585), 620), s: 280 }
+        ],
+        4: [
+          { x: 70, y: 495, s: 250 },
+          { x: W - 320, y: 495, s: 250 },
+          { x: 210, y: 660, s: 240 },
+          { x: W - 450, y: 660, s: 240 }
+        ],
+        5: [
+          { x: 58, y: 490, s: 225 },
+          { x: (W - 225) / 2, y: 490, s: 225 },
+          { x: W - 283, y: 490, s: 225 },
+          { x: 205, y: 675, s: 225 },
+          { x: W - 430, y: 675, s: 225 }
+        ]
+      };
+
+      const slots = layouts[memeCount] || layouts[3];
+      slots.forEach((slot, idx) => {
+        const im = picks[idx];
+        if (im && im.complete && im.naturalWidth > 0) {
+          drawFeathered(im, slot.x, slot.y, slot.s);
+        }
+      });
     };
 
     if (activeImg.complete && activeImg.naturalWidth > 0 && (!secondImg || (secondImg.complete && secondImg.naturalWidth > 0))) {
