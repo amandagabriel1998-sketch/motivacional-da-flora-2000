@@ -1128,29 +1128,50 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     userMemeImgs[userMemeImgs.length - 3], // Flork
     userMemeImgs[(currentUserMemeIdx + 7) % userMemeImgs.length]
   ].filter(Boolean);
-  const bgSpots = [
-    [-30, -30, 380, 380],
-    [W - 350, -30, 380, 380],
-    [-30, H - 350, 380, 380],
-    [W - 350, H - 350, 380, 380],
-    [W / 2 - 220, H / 2 - 220, 440, 440]
+  // Full-bleed chaotic meme collage filling the ENTIRE 1080x1080 background!
+  ctx.restore();
+  if (activeImg && activeImg.complete && activeImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    try { ctx.filter = "blur(3px) saturate(1.15)"; } catch (e) {}
+    ctx.drawImage(activeImg, -40, -40, W + 80, H + 80);
+    ctx.restore();
+  }
+
+  const chaoticBgSlots = [
+    { x: -30, y: -20, s: 470, rot: -0.09, a: 0.42 },
+    { x: W - 440, y: -30, s: 470, rot: 0.08, a: 0.42 },
+    { x: -40, y: H - 440, s: 470, rot: 0.07, a: 0.42 },
+    { x: W - 430, y: H - 450, s: 470, rot: -0.08, a: 0.42 },
+    { x: W / 2 - 260, y: H / 2 - 260, s: 520, rot: 0.04, a: 0.30 }
   ];
-  bgSpots.forEach((sp, i) => {
+  chaoticBgSlots.forEach((sp, i) => {
     const im = bgPicks[i % bgPicks.length];
     if (im && im.complete && im.naturalWidth > 0) {
-      ctx.drawImage(im, sp[0], sp[1], sp[2], sp[3]);
+      ctx.save();
+      ctx.globalAlpha = sp.a;
+      try { ctx.filter = "blur(2.5px)"; } catch (e) {}
+      ctx.translate(sp.x + sp.s / 2, sp.y + sp.s / 2);
+      ctx.rotate(sp.rot);
+      ctx.drawImage(im, -sp.s / 2, -sp.s / 2, sp.s, sp.s);
+      ctx.restore();
     }
   });
+
+  // Soft white radial halo behind the center so chaotic 3D WordArt pops sharply
+  ctx.save();
+  const halo = ctx.createRadialGradient(W / 2, H / 2, 80, W / 2, H / 2, 470);
+  halo.addColorStop(0, "rgba(255,255,255,0.76)");
+  halo.addColorStop(0.55, "rgba(255,255,255,0.42)");
+  halo.addColorStop(1, "rgba(255,255,255,0.0)");
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, W, H);
   ctx.restore();
 
-  // Border frame
+  // Bold chaotic border frame
   ctx.strokeStyle = tpl.accent;
-  ctx.lineWidth = 14;
-  ctx.strokeRect(24, 24, W - 48, H - 48);
-
-  // Inner box
-  ctx.fillStyle = tpl.box;
-  ctx.fillRect(54, 54, W - 108, H - 108);
+  ctx.lineWidth = 12;
+  ctx.strokeRect(18, 18, W - 36, H - 36);
 
   // Header badge (centered)
   ctx.fillStyle = tpl.accent;
