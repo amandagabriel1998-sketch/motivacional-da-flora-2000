@@ -1265,13 +1265,14 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
   const startY = (H / 2) - (totalTextH / 2) + (lineH * 0.72);
   ctx.textAlign = "left";
 
-  // WordArt per-word styles inspired by "OI tenho interesse"
+  // CHAOTIC ENERGY WordArt per-word styles (wild tilt, bounce, scale & 3D extrusion!)
   const waStyles = [
-    { stops: ["#d900ff", "#7b00ff"], stroke: "#3b0066", depth: "#4a0080", tilt: -0.05 }, // Magenta/Purple tilted
-    { stops: ["#ff0055", "#ff7b00", "#ffea00", "#00c853", "#0091ea", "#6200ea"], stroke: "#111111", depth: "#333333", tilt: 0.01 }, // Rainbow
-    { stops: ["#29d3ff", "#0099ff"], stroke: "#001f7a", depth: "#001a66", tilt: 0.04 }, // Cyan/Blue 3D
-    { stops: ["#ff007f", "#ff55a3"], stroke: "#59002d", depth: "#700039", tilt: -0.03 }, // Hot Pink
-    { stops: ["#ffe033", "#ff8800"], stroke: "#5c2a00", depth: "#7a3800", tilt: 0.02 }  // Gold/Orange
+    { stops: ["#d900ff", "#7b00ff"], stroke: "#3b0066", depth: "#4a0080", tilt: -0.11, scale: 1.12, dy: -8 },
+    { stops: ["#ff0055", "#ff7b00", "#ffea00", "#00c853", "#0091ea", "#6200ea"], stroke: "#111111", depth: "#222222", tilt: 0.08, scale: 1.0, dy: 7 },
+    { stops: ["#29d3ff", "#0099ff"], stroke: "#001f7a", depth: "#001a66", tilt: 0.12, scale: 1.16, dy: -6 },
+    { stops: ["#ff007f", "#ff55a3"], stroke: "#59002d", depth: "#700039", tilt: -0.09, scale: 0.94, dy: 9 },
+    { stops: ["#ffe033", "#ff8800"], stroke: "#5c2a00", depth: "#7a3800", tilt: 0.06, scale: 1.08, dy: -10 },
+    { stops: ["#00f5d4", "#00bbf9", "#9b5de5"], stroke: "#10002b", depth: "#240046", tilt: -0.13, scale: 1.05, dy: 5 }
   ];
 
   let wordIdx = 0;
@@ -1281,23 +1282,27 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     ln.tokens.forEach((tok) => {
       const st = waStyles[(wordIdx + state.phraseIndex) % waStyles.length];
       wordIdx++;
-      const grad = ctx.createLinearGradient(-tok.width / 2, -30, tok.width / 2, 20);
+      const grad = ctx.createLinearGradient(-tok.width / 2, -32, tok.width / 2, 22);
       st.stops.forEach((c, si) => grad.addColorStop(si / Math.max(1, st.stops.length - 1), c));
 
+      const jitterTilt = st.tilt + (Math.random() - 0.5) * 0.06;
+      const jitterY = st.dy + (Math.random() - 0.5) * 10;
+
       ctx.save();
-      ctx.translate(x + tok.width / 2, y);
-      ctx.rotate(st.tilt);
+      ctx.translate(x + tok.width / 2, y + jitterY);
+      ctx.rotate(jitterTilt);
+      ctx.scale(st.scale, st.scale);
       ctx.font = tok.font;
       ctx.textAlign = "center";
       ctx.lineJoin = "round";
 
-      // 3D extruded shadow
+      // Thick chaotic 3D extruded shadow
       ctx.fillStyle = st.depth;
-      for (let d = 4; d >= 1; d--) {
+      for (let d = 5; d >= 1; d--) {
         ctx.fillText(tok.text, d, d);
       }
-      // Crisp outline + WordArt gradient fill
-      ctx.lineWidth = 4;
+      // Crisp outline + vibrant WordArt gradient fill
+      ctx.lineWidth = 4.5;
       ctx.strokeStyle = st.stroke;
       ctx.fillStyle = grad;
       ctx.strokeText(tok.text, 0, 0);
@@ -1307,6 +1312,25 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
       x += tok.width + spaceW;
     });
   });
+
+  // Chaotic meme sparkles & bursts scattered around the edges
+  const chaosEmojis = ["✨", "💥", "⚡", "🔥", "💅", "☕", "🚨", "😭", "💀", "⭐", "🎉"];
+  ctx.save();
+  for (let c = 0; c < 14; c++) {
+    const em = chaosEmojis[Math.floor(Math.random() * chaosEmojis.length)];
+    const ex = 60 + Math.random() * (W - 120);
+    const ey = Math.random() > 0.5 ? (70 + Math.random() * 145) : (H - 180 + Math.random() * 115);
+    const rot = (Math.random() - 0.5) * 0.8;
+    const fsz = 28 + Math.floor(Math.random() * 26);
+    ctx.save();
+    ctx.translate(ex, ey);
+    ctx.rotate(rot);
+    ctx.font = fsz + "px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(em, 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
 
   ctx.textAlign = "center";
   const count = wrappedLines.length;
