@@ -1313,24 +1313,7 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     });
   });
 
-  // Chaotic meme sparkles & bursts scattered around the edges
-  const chaosEmojis = ["✨", "💥", "⚡", "🔥", "💅", "☕", "🚨", "😭", "💀", "⭐", "🎉"];
-  ctx.save();
-  for (let c = 0; c < 14; c++) {
-    const em = chaosEmojis[Math.floor(Math.random() * chaosEmojis.length)];
-    const ex = 60 + Math.random() * (W - 120);
-    const ey = Math.random() > 0.5 ? (70 + Math.random() * 145) : (H - 180 + Math.random() * 115);
-    const rot = (Math.random() - 0.5) * 0.8;
-    const fsz = 28 + Math.floor(Math.random() * 26);
-    ctx.save();
-    ctx.translate(ex, ey);
-    ctx.rotate(rot);
-    ctx.font = fsz + "px Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(em, 0, 0);
-    ctx.restore();
-  }
-  ctx.restore();
+
 
   ctx.textAlign = "center";
   const count = wrappedLines.length;
