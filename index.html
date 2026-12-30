@@ -1226,39 +1226,90 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     depthColor = "#78350f";
   }
 
-  ctx.font = fontSpec;
-  const words = phrase.toUpperCase().split(" ");
-  let line = "";
-  const linesOut = [];
-  for (const w of words) {
-    const test = line ? line + " " + w : w;
-    if (ctx.measureText(test).width > W - 180 && line) {
-      linesOut.push(line);
-      line = w;
-    } else {
-      line = test;
-    }
-  }
-  if (line) linesOut.push(line);
-
-  const lineH = 54;
-  const totalTextH = linesOut.length * lineH;
-  const startY = (H / 2) - (totalTextH / 2) + (lineH * 0.72);
-  // Draw 3D extruded shadow layers back-to-front (dead center of card)
-  ctx.fillStyle = depthColor;
-  for (let d = 5; d >= 1; d--) {
-    linesOut.forEach((l, i) => ctx.fillText(l, W / 2 + d, startY + i * lineH + d));
-  }
-  // Draw crisp outline + vibrant WordArt fill on top
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = strokeColor;
-  ctx.fillStyle = fillStyleObj;
-  linesOut.forEach((l, i) => {
-    ctx.strokeText(l, W / 2, startY + i * lineH);
-    ctx.fillText(l, W / 2, startY + i * lineH);
+  // Different font for EVERY word (chaotic retro WordArt collage!)
+  const wordFonts = [
+    "900 44px 'Impact', 'Arial Black', sans-serif",
+    "900 italic 43px 'Georgia', serif",
+    "900 41px 'Comic Sans MS', 'Trebuchet MS', sans-serif",
+    "900 40px 'Courier New', monospace",
+    "900 italic 43px 'Trebuchet MS', sans-serif",
+    "900 41px 'Verdana', sans-serif",
+    "900 45px 'Times New Roman', serif"
+  ];
+  const wordTokens = phrase.toUpperCase().split(/\s+/).filter(Boolean).map((w, idx) => {
+    const font = wordFonts[(idx + state.phraseIndex) % wordFonts.length];
+    ctx.font = font;
+    return { text: w, font, width: ctx.measureText(w).width };
   });
 
-  const count = linesOut.length;
+  const spaceW = 16;
+  const maxLineW = W - 180;
+  const wrappedLines = [];
+  let curLine = [];
+  let curW = 0;
+  for (const tok of wordTokens) {
+    const needed = curLine.length ? curW + spaceW + tok.width : tok.width;
+    if (needed > maxLineW && curLine.length) {
+      wrappedLines.push({ tokens: curLine, totalW: curW });
+      curLine = [tok];
+      curW = tok.width;
+    } else {
+      curLine.push(tok);
+      curW = needed;
+    }
+  }
+  if (curLine.length) wrappedLines.push({ tokens: curLine, totalW: curW });
+
+  const lineH = 56;
+  const totalTextH = wrappedLines.length * lineH;
+  const startY = (H / 2) - (totalTextH / 2) + (lineH * 0.72);
+  ctx.textAlign = "left";
+
+  // WordArt per-word styles inspired by "OI tenho interesse"
+  const waStyles = [
+    { stops: ["#d900ff", "#7b00ff"], stroke: "#3b0066", depth: "#4a0080", tilt: -0.05 }, // Magenta/Purple tilted
+    { stops: ["#ff0055", "#ff7b00", "#ffea00", "#00c853", "#0091ea", "#6200ea"], stroke: "#111111", depth: "#333333", tilt: 0.01 }, // Rainbow
+    { stops: ["#29d3ff", "#0099ff"], stroke: "#001f7a", depth: "#001a66", tilt: 0.04 }, // Cyan/Blue 3D
+    { stops: ["#ff007f", "#ff55a3"], stroke: "#59002d", depth: "#700039", tilt: -0.03 }, // Hot Pink
+    { stops: ["#ffe033", "#ff8800"], stroke: "#5c2a00", depth: "#7a3800", tilt: 0.02 }  // Gold/Orange
+  ];
+
+  let wordIdx = 0;
+  wrappedLines.forEach((ln, i) => {
+    let x = (W - ln.totalW) / 2;
+    const y = startY + i * lineH;
+    ln.tokens.forEach((tok) => {
+      const st = waStyles[(wordIdx + state.phraseIndex) % waStyles.length];
+      wordIdx++;
+      const grad = ctx.createLinearGradient(-tok.width / 2, -30, tok.width / 2, 20);
+      st.stops.forEach((c, si) => grad.addColorStop(si / Math.max(1, st.stops.length - 1), c));
+
+      ctx.save();
+      ctx.translate(x + tok.width / 2, y);
+      ctx.rotate(st.tilt);
+      ctx.font = tok.font;
+      ctx.textAlign = "center";
+      ctx.lineJoin = "round";
+
+      // 3D extruded shadow
+      ctx.fillStyle = st.depth;
+      for (let d = 4; d >= 1; d--) {
+        ctx.fillText(tok.text, d, d);
+      }
+      // Crisp outline + WordArt gradient fill
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = st.stroke;
+      ctx.fillStyle = grad;
+      ctx.strokeText(tok.text, 0, 0);
+      ctx.fillText(tok.text, 0, 0);
+      ctx.restore();
+
+      x += tok.width + spaceW;
+    });
+  });
+
+  ctx.textAlign = "center";
+  const count = wrappedLines.length;
   ctx.restore();
 
   const afterTextY = startY + count * lineH;
