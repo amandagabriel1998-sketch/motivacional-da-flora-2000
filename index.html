@@ -560,17 +560,6 @@
           <button class="win-btn pink" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
         </div>
       </section>
-
-      <!-- History -->
-      <section class="panel">
-        <div class="panel-header">
-          <h2>Histórico Salvo</h2>
-          <button class="win-btn" type="button" id="clearHistoryBtn">Limpar</button>
-        </div>
-        <div class="history-list" id="historyList">
-          <div style="font-size:12px;color:#52525b;">Nenhum cartão gerado ainda. Gere o primeiro!</div>
-        </div>
-      </section>
     </div>
 
     <!-- Right: Live Instagram/WhatsApp Card Preview -->
@@ -1502,8 +1491,9 @@ function pushHistory(item) {
 }
 
 function renderHistory() {
-  const list = loadHistory();
   const container = el("historyList");
+  if (!container) return;
+  const list = loadHistory();
   if (!list.length) {
     container.innerHTML = `<div style="font-size:12px;color:#555;">Nenhum cartão gerado ainda. Gere o primeiro acima!</div>`;
     return;
@@ -1587,7 +1577,7 @@ el("downloadBtn").addEventListener("click", () => {
   link.click();
 });
 
-el("clearHistoryBtn").addEventListener("click", () => {
+if (el("clearHistoryBtn")) el("clearHistoryBtn").addEventListener("click", () => {
   localStorage.removeItem(HISTORY_KEY);
   renderHistory();
 });
