@@ -6,19 +6,18 @@
 <title>MOTIVACIONAL DA FLORA 2000</title>
 <style>
   :root {
-    --ink: #18181b;
-    --bg-a: #ffe5f1;
-    --bg-b: #e0f7fa;
-    --bg-c: #fff8d6;
+    --ink: #0f2a33;
+    --muted: #4b656e;
+    --scrub-dark: #0b3d4a;
+    --scrub: #0e6f7f;
+    --scrub-light: #e6f4f6;
+    --ecg: #16a34a;
+    --coral: #e11d48;
+    --amber: #d97706;
     --card: #ffffff;
-    --pink: #ff2e88;
-    --teal: #00a896;
-    --purple: #7b2cbf;
-    --yellow: #ffbe0b;
-    --border: 3px solid #18181b;
-    --shadow: 5px 5px 0 #18181b;
-    --shadow-sm: 3px 3px 0 #18181b;
-    --radius: 18px;
+    --line: #c7dde1;
+    --shadow: 0 8px 24px rgba(11, 61, 74, 0.08);
+    --shadow-sm: 0 3px 10px rgba(11, 61, 74, 0.06);
   }
 
   * { box-sizing: border-box; }
@@ -27,7 +26,11 @@
     margin: 0;
     min-height: 100vh;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background: #ffffff;
+    background-color: #f2f8f9;
+    background-image:
+      linear-gradient(to right, rgba(14, 111, 127, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14, 111, 127, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
     color: var(--ink);
     padding: 20px 14px 40px;
     display: flex;
@@ -35,7 +38,7 @@
     align-items: center;
   }
 
-  /* Floating creative meme background */
+  /* Floating smoky meme background */
   .floating-layer {
     position: fixed;
     inset: 0;
@@ -45,24 +48,21 @@
   }
   .float-meme {
     position: absolute;
-    width: 100px;
-    height: 100px;
+    width: 96px;
+    height: 96px;
     object-fit: cover;
-    border-radius: 18px;
-    border: 3px solid #18181b;
-    box-shadow: 4px 4px 0 rgba(24,24,27,0.35);
-    opacity: 0.22;
-    filter: blur(2.5px) saturate(0.95);
-    border-color: rgba(24,24,27,0.18);
-    box-shadow: none;
-    animation: floatDrift 12s ease-in-out infinite;
+    border-radius: 14px;
+    border: 2px solid rgba(14, 111, 127, 0.18);
+    opacity: 0.16;
+    filter: blur(2.5px) saturate(0.85);
+    animation: floatDrift 14s ease-in-out infinite;
   }
   @keyframes floatDrift {
-    0%, 100% { transform: translateY(0px) rotate(-6deg); }
-    50% { transform: translateY(-22px) rotate(6deg); }
+    0%, 100% { transform: translateY(0px) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
   }
   @media (max-width: 720px) {
-    .float-meme { width: 62px; height: 62px; opacity: 0.18; }
+    .float-meme { width: 60px; height: 60px; opacity: 0.12; }
   }
 
   .app-shell {
@@ -72,78 +72,108 @@
     max-width: 1080px;
   }
 
-  /* Modern Pop Header */
+  /* Hospital Crachá / Monitor Header */
   .hero {
-    background: var(--card);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    border-radius: 24px;
-    padding: 18px 22px;
+    background: linear-gradient(135deg, var(--scrub-dark) 0%, var(--scrub) 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 20px 24px;
     margin-bottom: 18px;
+    box-shadow: 0 12px 28px rgba(11, 61, 74, 0.22);
+    border-bottom: 5px solid var(--ecg);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
   }
   .hero h1 {
     margin: 0 0 4px 0;
-    font-size: clamp(22px, 3.2vw, 32px);
+    font-size: clamp(22px, 3vw, 30px);
     font-weight: 900;
-    letter-spacing: -0.5px;
-    background: linear-gradient(90deg, var(--pink), var(--purple), var(--teal));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+  }
+  .hero h1::before {
+    content: "🩺 ";
   }
   .hero p {
     margin: 0;
     font-size: 14px;
-    color: #3f3f46;
+    color: #d7f0f4;
     font-weight: 500;
   }
   .status-pill {
-    background: var(--yellow);
-    border: 2.5px solid var(--ink);
-    box-shadow: var(--shadow-sm);
+    background: rgba(22, 163, 74, 0.18);
+    border: 1.5px solid #4ade80;
+    color: #dcfce7;
     border-radius: 999px;
-    color: var(--ink);
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 6px 14px;
     white-space: nowrap;
   }
+  .status-pill::before {
+    content: "● ";
+    color: #4ade80;
+    animation: pulseDot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
 
-  /* Category Pills */
-  .cat-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  /* Explanatory Prontuário Banner */
+  .about-strip {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-top: 5px solid var(--scrub);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 18px 22px;
     margin-bottom: 18px;
   }
-  .cat-card {
-    background: var(--card);
-    border: 2.5px solid var(--ink);
-    box-shadow: var(--shadow-sm);
-    border-radius: 16px;
-    padding: 10px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1 1 140px;
-    transition: transform 0.12s ease, background 0.12s ease;
+  .about-strip h2 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--scrub-dark);
   }
-  .cat-card:hover { transform: translateY(-2px); }
-  .cat-card.active {
-    background: #18181b;
-    color: #fff;
+  .about-strip h2::before {
+    content: "📋 ";
   }
-  .cat-card.active .cat-title { color: var(--yellow); }
-  .cat-card.active .cat-desc { color: #e4e4e7; }
-  .cat-emoji { font-size: 22px; }
-  .cat-title { font-size: 14px; font-weight: 800; margin: 0; color: var(--ink); }
-  .cat-desc { font-size: 11px; color: #52525b; margin: 0; line-height: 1.3; flex: 1; }
-  .cat-actions { display: flex; gap: 6px; margin-top: 4px; }
-  .cat-actions .win-btn { flex: 1; font-size: 11px; padding: 5px 8px; }
+  .about-strip > p {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .steps-row { grid-template-columns: 1fr; }
+  }
+  .step-pill {
+    background: var(--scrub-light);
+    border: 1px solid #b5d8de;
+    border-left: 4px solid var(--scrub);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .step-pill strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: var(--scrub-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
 
   /* Two-column Workspace */
   .workspace {
@@ -156,12 +186,13 @@
     .workspace { grid-template-columns: 1fr; }
   }
 
-  /* Cards / Panels */
+  /* Clinical Chart Panels */
   .panel {
     background: var(--card);
-    border: var(--border);
+    border: 1.5px solid var(--line);
+    border-top: 5px solid var(--scrub);
+    border-radius: 16px;
     box-shadow: var(--shadow);
-    border-radius: var(--radius);
     padding: 18px;
     margin-bottom: 18px;
   }
@@ -173,34 +204,54 @@
     gap: 8px;
     margin-bottom: 14px;
     padding-bottom: 10px;
-    border-bottom: 2px dashed #d4d4d8;
+    border-bottom: 1px solid var(--line);
   }
   .panel-header h2 {
     margin: 0;
-    font-size: 17px;
-    font-weight: 900;
-    color: var(--ink);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--scrub-dark);
   }
 
-  /* Modern Buttons */
+  /* Buttons */
   .win-btn {
-    background: #fff;
-    color: var(--ink);
+    background: #ffffff;
+    color: var(--scrub-dark);
     font-family: inherit;
     font-size: 13px;
-    font-weight: 800;
-    padding: 9px 15px;
-    border-radius: 12px;
-    border: 2.5px solid var(--ink);
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
     box-shadow: var(--shadow-sm);
     cursor: pointer;
-    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
   }
-  .win-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-  .win-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-  .win-btn.primary { background: var(--teal); color: #fff; }
-  .win-btn.pink { background: var(--pink); color: #fff; }
-  .win-btn.tab-btn.active { background: var(--yellow); color: var(--ink); }
+  .win-btn:hover { background: var(--scrub-light); border-color: var(--scrub); }
+  .win-btn:active { transform: translateY(1px); }
+  .win-btn.primary {
+    background: var(--scrub);
+    border-color: var(--scrub-dark);
+    color: #ffffff;
+  }
+  .win-btn.primary:hover { background: var(--scrub-dark); }
+  .win-btn.pink {
+    background: var(--coral);
+    border-color: #be123c;
+    color: #ffffff;
+  }
+  .win-btn.pink:hover { background: #be123c; }
+  .win-btn.tab-btn.active {
+    background: var(--scrub-dark);
+    border-color: var(--scrub-dark);
+    color: #ffffff;
+  }
+  .hero .win-btn {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .hero .win-btn:hover { background: rgba(255,255,255,0.24); }
 
   /* Form fields */
   .form-grid {
@@ -210,12 +261,12 @@
   }
   .field label {
     display: block;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     margin-bottom: 5px;
-    color: #18181b;
+    color: var(--scrub-dark);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.45px;
   }
   .field input, .field select {
     width: 100%;
@@ -224,23 +275,25 @@
     font-weight: 600;
     padding: 10px 12px;
     color: var(--ink);
-    background: #fafafa;
-    border: 2.5px solid var(--ink);
-    border-radius: 12px;
+    background: #f8fcfc;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
     outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .field input:focus, .field select:focus {
     background: #fff;
-    border-color: var(--pink);
+    border-color: var(--scrub);
+    box-shadow: 0 0 0 3px rgba(14, 111, 127, 0.14);
   }
-  .field-error { color: #b00020; font-size: 12px; font-weight: 700; margin-top: 4px; display: none; }
+  .field-error { color: var(--coral); font-size: 12px; font-weight: 700; margin-top: 4px; display: none; }
   .field-error.show { display: block; }
-  .input-invalid { border-color: #b00020 !important; }
+  .input-invalid { border-color: var(--coral) !important; }
 
   .advanced-box {
     margin-top: 14px;
     padding-top: 14px;
-    border-top: 2px dashed #d4d4d8;
+    border-top: 1px dashed var(--line);
     display: none;
   }
   .advanced-box.show { display: block; }
@@ -253,12 +306,14 @@
   }
   .form-footer .win-btn { flex: 1; }
 
-  /* Meter */
+  /* Vital Signs / Sanity Monitor */
   .meter-bar {
-    background: #18181b;
-    color: #fff;
-    border-radius: 14px;
+    background: #0a2229;
+    color: #bbf7d0;
+    font-family: "Courier New", monospace;
+    border-radius: 12px;
     padding: 10px 14px;
+    border: 1.5px solid #164e63;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -271,40 +326,59 @@
   .meter-track {
     flex: 1;
     min-width: 100px;
-    height: 12px;
-    background: #3f3f46;
+    height: 10px;
+    background: #133842;
     border-radius: 999px;
     overflow: hidden;
   }
   .meter-fill {
     height: 100%;
     width: 40%;
-    background: linear-gradient(90deg, #00e676, #ffbe0b, #ff2e88);
+    background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
     transition: width 0.25s ease;
   }
 
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    background: #f5fbfc;
+    border: 2px dashed #9fc5cc;
+    border-radius: 14px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .empty-state .big-icon {
+    font-size: 46px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  #resultContent { display: none; }
+  #resultContent.show { display: block; }
+
   .canvas-wrap {
     display: flex;
     justify-content: center;
-    background: #f4f4f5;
-    border: 2.5px dashed #a1a1aa;
-    border-radius: 16px;
+    background: #eef6f7;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
     padding: 12px;
   }
   canvas#cardCanvas {
     width: 100%;
     max-width: 460px;
     height: auto;
-    border-radius: 12px;
-    border: 3px solid var(--ink);
-    box-shadow: var(--shadow-sm);
+    border-radius: 10px;
+    border: 1.5px solid #9fc5cc;
+    box-shadow: 0 6px 18px rgba(11, 61, 74, 0.14);
     background: #fff;
   }
   .text-preview {
-    background: #fafafa;
-    border: 2.5px solid var(--ink);
-    border-radius: 14px;
+    background: #f8fcfc;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
     padding: 16px;
     font-size: 15px;
     line-height: 1.55;
@@ -320,28 +394,30 @@
     align-items: center;
     margin-top: 12px;
     padding: 12px;
-    background: #f4f4f5;
-    border: 2px solid var(--ink);
-    border-radius: 14px;
+    background: var(--scrub-light);
+    border: 1px solid #b5d8de;
+    border-radius: 12px;
     font-size: 12px;
   }
-  .custom-bar label { font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .custom-bar label { font-weight: 800; color: var(--scrub-dark); display: flex; align-items: center; gap: 6px; }
   .custom-bar select {
     font-size: 12px;
     font-weight: 700;
     padding: 6px 8px;
     border-radius: 8px;
-    border: 2px solid var(--ink);
+    border: 1.5px solid #9fc5cc;
     background: #fff;
+    color: var(--ink);
   }
   .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .action-bar .win-btn { flex: 1; text-align: center; }
 
   .history-list { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
   .history-item {
-    background: #fafafa;
-    border: 2px solid var(--ink);
-    border-radius: 12px;
+    background: #f8fcfc;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--scrub);
+    border-radius: 10px;
     padding: 10px 12px;
     font-size: 12px;
     display: flex;
@@ -349,18 +425,19 @@
     align-items: flex-start;
     gap: 8px;
   }
-  .history-item strong { color: var(--purple); }
-  .history-meta { color: #52525b; font-size: 11px; margin-top: 3px; }
+  .history-item strong { color: var(--scrub-dark); }
+  .history-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
 
   .footer-bar {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 1080px;
-    background: #18181b;
-    color: #fff;
-    border-radius: 16px;
-    padding: 12px 18px;
+    background: var(--scrub-dark);
+    color: #d7f0f4;
+    border-radius: 14px;
+    border-top: 3px solid var(--ecg);
+    padding: 12px 20px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -369,71 +446,6 @@
     font-size: 13px;
     font-weight: 700;
   }
-
-  .empty-state {
-    text-align: center;
-    padding: 46px 20px;
-    background: #fafafa;
-    border: 2.5px dashed #a1a1aa;
-    border-radius: 16px;
-    color: #52525b;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.5;
-  }
-  .empty-state .big-icon {
-    font-size: 46px;
-    display: block;
-    margin-bottom: 12px;
-  }
-  #resultContent { display: none; }
-  #resultContent.show { display: block; }
-
-
-  /* Explanatory Intro Card */
-  .about-strip {
-    background: var(--card);
-    border: var(--border);
-    box-shadow: var(--shadow);
-    border-radius: 20px;
-    padding: 18px 22px;
-    margin-bottom: 18px;
-  }
-  .about-strip h2 {
-    margin: 0 0 6px 0;
-    font-size: 18px;
-    font-weight: 900;
-    color: var(--ink);
-  }
-  .about-strip > p {
-    margin: 0 0 14px 0;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #3f3f46;
-  }
-  .steps-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  @media (max-width: 720px) {
-    .steps-row { grid-template-columns: 1fr; }
-  }
-  .step-pill {
-    background: #f4f4f5;
-    border: 2px solid var(--ink);
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .step-pill strong {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 3px;
-    color: var(--purple);
-  }
-
 </style>
 </head>
 <body>
