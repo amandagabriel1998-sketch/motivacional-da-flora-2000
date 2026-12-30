@@ -1,13 +1,21 @@
 <!--
+  ====================================================================
   MOTIVACIONAL DA FLORA 2000
-  Criado por Enfª Amanda Pimentel
-  Gerador de cards e memes da enfermagem (1080x1080)
+  Autoria exclusiva: Enfª Amanda Pimentel
+  Copyright © 2026 — Todos os direitos reservados.
+  É proibida a cópia, reprodução, modificação, redistribuição ou
+  apropriação deste código-fonte, layout ou marca sem autorização
+  expressa por escrito da autora.
+  ====================================================================
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Enfª Amanda Pimentel" />
+  <meta name="copyright" content="© 2026 Enfª Amanda Pimentel. Todos os direitos reservados." />
+  <meta name="robots" content="index, follow" />
 <title>MOTIVACIONAL DA FLORA 2000</title>
 <style>
   :root {
@@ -1648,6 +1656,24 @@ el("todayPill").textContent = "Hoje: " + new Date().toLocaleDateString("pt-BR");
 carregarTemasFlora();
 sincronizarInterfaceFlora();
 renderHistory();
+
+// Proteção básica contra cópia acidental do código-fonte
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+    e.preventDefault();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  const key = (e.key || "").toLowerCase();
+  if (
+    e.key === "F12" ||
+    (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+    (e.ctrlKey && (key === "u" || key === "s"))
+  ) {
+    e.preventDefault();
+  }
+});
+
 </script>
 </body>
 </html>
