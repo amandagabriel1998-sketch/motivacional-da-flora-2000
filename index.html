@@ -1266,13 +1266,13 @@ function desenharPostFlora({ name, sector, catName, shift, phrase, joke, sticker
 
   // Different font for EVERY word (chaotic retro WordArt collage!)
   const wordFonts = [
-    "900 44px 'Impact', 'Arial Black', sans-serif",
-    "900 italic 43px 'Georgia', serif",
-    "900 41px 'Comic Sans MS', 'Trebuchet MS', sans-serif",
-    "900 40px 'Courier New', monospace",
-    "900 italic 43px 'Trebuchet MS', sans-serif",
-    "900 41px 'Verdana', sans-serif",
-    "900 45px 'Times New Roman', serif"
+    "900 72px 'Impact', 'Arial Black', sans-serif",
+    "900 italic 68px 'Georgia', serif",
+    "900 66px 'Comic Sans MS', 'Trebuchet MS', sans-serif",
+    "900 62px 'Courier New', monospace",
+    "900 italic 68px 'Trebuchet MS', sans-serif",
+    "900 64px 'Verdana', sans-serif",
+    "900 72px 'Times New Roman', serif"
   ];
   const wordTokens = phrase.toUpperCase().split(/\s+/).filter(Boolean).map((w, idx) => {
     const font = wordFonts[(idx + state.phraseIndex) % wordFonts.length];
@@ -1280,8 +1280,8 @@ function desenharPostFlora({ name, sector, catName, shift, phrase, joke, sticker
     return { text: w, font, width: ctx.measureText(w).width };
   });
 
-  const spaceW = 16;
-  const maxLineW = W - 180;
+  const spaceW = 22;
+  const maxLineW = W - 110;
   const wrappedLines = [];
   let curLine = [];
   let curW = 0;
@@ -1298,7 +1298,7 @@ function desenharPostFlora({ name, sector, catName, shift, phrase, joke, sticker
   }
   if (curLine.length) wrappedLines.push({ tokens: curLine, totalW: curW });
 
-  const lineH = 56;
+  const lineH = 84;
   const totalTextH = wrappedLines.length * lineH;
   const startY = (H / 2) - (totalTextH / 2) + (lineH * 0.72);
   ctx.textAlign = "left";
@@ -1336,11 +1336,11 @@ function desenharPostFlora({ name, sector, catName, shift, phrase, joke, sticker
 
       // Thick chaotic 3D extruded shadow
       ctx.fillStyle = st.depth;
-      for (let d = 5; d >= 1; d--) {
+      for (let d = 6; d >= 1; d--) {
         ctx.fillText(tok.text, d, d);
       }
       // Crisp outline + vibrant WordArt gradient fill
-      ctx.lineWidth = 4.5;
+      ctx.lineWidth = 8;
       ctx.strokeStyle = st.stroke;
       ctx.fillStyle = grad;
       ctx.strokeText(tok.text, 0, 0);
