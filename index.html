@@ -386,6 +386,51 @@
   #resultContent { display: none; }
   #resultContent.show { display: block; }
 
+
+  /* Explanatory Intro Card */
+  .about-strip {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+  .about-strip h2 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .about-strip > p {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3f3f46;
+  }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .steps-row { grid-template-columns: 1fr; }
+  }
+  .step-pill {
+    background: #f4f4f5;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .step-pill strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+    color: var(--purple);
+  }
+
 </style>
 </head>
 <body>
@@ -406,8 +451,16 @@
     </div>
   </header>
 
-  <!-- Category Pills -->
-  <div class="cat-grid" id="catGrid"></div>
+  <!-- About / How It Works -->
+  <section class="about-strip" aria-label="Sobre o site">
+    <h2>O que é este site?</h2>
+    <p>O <strong>MOTIVACIONAL DA FLORA 2000</strong> é um gerador gratuito de cartões com <strong>memes e frases da enfermagem</strong>. Criado para arrancar risadas, levantar o astral no plantão e mandar uma mensagem especial no grupo do trabalho, para colegas, família ou estudos.</p>
+    <div class="steps-row">
+      <div class="step-pill"><strong>1. Escolha o tema</strong>Bom Dia, Aniversário, Trabalho, Plantão, Hospital, Relacionamentos ou Estudos.</div>
+      <div class="step-pill"><strong>2. Personalize</strong>Digite para quem vai, escolha o setor, a vibe e (se quiser) ative o Modo Avançado.</div>
+      <div class="step-pill"><strong>3. Baixe e compartilhe</strong>Seu card sai em formato quadrado (<strong>1080×1080</strong>), pronto pro feed do Instagram e WhatsApp!</div>
+    </div>
+  </section>
 
   <!-- 2-Column Workspace -->
   <div class="workspace">
@@ -875,6 +928,7 @@ const el = (id) => document.getElementById(id);
 
 function initCategories() {
   const grid = el("catGrid");
+  if (!grid) return;
   grid.innerHTML = "";
   CATEGORIES.forEach((c) => {
     const card = document.createElement("div");
