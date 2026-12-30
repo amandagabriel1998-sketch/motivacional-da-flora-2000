@@ -1,3 +1,8 @@
+<!--
+  MOTIVACIONAL DA FLORA 2000
+  Criado por Enfª Amanda Pimentel
+  Gerador de cards e memes da enfermagem (1080x1080)
+-->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -214,7 +219,7 @@
   }
 
   /* Buttons */
-  .win-btn {
+  .flora-btn {
     background: #ffffff;
     color: var(--scrub-dark);
     font-family: inherit;
@@ -227,31 +232,31 @@
     cursor: pointer;
     transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
   }
-  .win-btn:hover { background: var(--scrub-light); border-color: var(--scrub); }
-  .win-btn:active { transform: translateY(1px); }
-  .win-btn.primary {
+  .flora-btn:hover { background: var(--scrub-light); border-color: var(--scrub); }
+  .flora-btn:active { transform: translateY(1px); }
+  .flora-btn.primary {
     background: var(--scrub);
     border-color: var(--scrub-dark);
     color: #ffffff;
   }
-  .win-btn.primary:hover { background: var(--scrub-dark); }
-  .win-btn.pink {
+  .flora-btn.primary:hover { background: var(--scrub-dark); }
+  .flora-btn.pink {
     background: var(--coral);
     border-color: #be123c;
     color: #ffffff;
   }
-  .win-btn.pink:hover { background: #be123c; }
-  .win-btn.tab-btn.active {
+  .flora-btn.pink:hover { background: #be123c; }
+  .flora-btn.tab-btn.active {
     background: var(--scrub-dark);
     border-color: var(--scrub-dark);
     color: #ffffff;
   }
-  .hero .win-btn {
+  .hero .flora-btn {
     background: rgba(255,255,255,0.14);
     border-color: rgba(255,255,255,0.35);
     color: #fff;
   }
-  .hero .win-btn:hover { background: rgba(255,255,255,0.24); }
+  .hero .flora-btn:hover { background: rgba(255,255,255,0.24); }
 
   /* Form fields */
   .form-grid {
@@ -304,7 +309,7 @@
     flex-wrap: wrap;
     gap: 10px;
   }
-  .form-footer .win-btn { flex: 1; }
+  .form-footer .flora-btn { flex: 1; }
 
   /* Vital Signs / Sanity Monitor */
   .meter-bar {
@@ -410,7 +415,7 @@
     color: var(--ink);
   }
   .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .action-bar .win-btn { flex: 1; text-align: center; }
+  .action-bar .flora-btn { flex: 1; text-align: center; }
 
   .history-list { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
   .history-item {
@@ -462,7 +467,7 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <div class="status-pill" id="todayPill">Plantão online</div>
-      <button class="win-btn" type="button" id="resetAllBtn" title="Reiniciar">↺ Reiniciar</button>
+      <button class="flora-btn" type="button" id="resetAllBtn" title="Reiniciar">↺ Reiniciar</button>
     </div>
   </header>
 
@@ -483,8 +488,8 @@
     <div>
       <section class="panel" id="formPanel">
         <div class="panel-header">
-          <h2 id="formHeading">Setup Rápido — Bom Dia</h2>
-          <button class="win-btn" type="button" id="toggleModeBtn">Modo Avançado</button>
+          <h2 id="formHeading">Ficha de Plantão — Bom Dia</h2>
+          <button class="flora-btn" type="button" id="toggleModeBtn">Modo Avançado</button>
         </div>
 
         <div class="form-grid">
@@ -518,7 +523,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="vibeSelect">Vibe Check</label>
+            <label for="vibeSelect">Clima da Mensagem</label>
             <select id="vibeSelect">
               <option value="meme">Meme sincero do plantão (Humor)</option>
               <option value="motivacional">Motivacional raiz (Acolhimento)</option>
@@ -556,8 +561,8 @@
         </div>
 
         <div class="form-footer">
-          <button class="win-btn primary" type="button" id="generateBtn">✨ Gerar Meme / Frase</button>
-          <button class="win-btn pink" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
+          <button class="flora-btn primary" type="button" id="generateBtn">✨ Gerar Meme / Frase</button>
+          <button class="flora-btn pink" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
         </div>
       </section>
     </div>
@@ -567,7 +572,7 @@
       <section class="panel" id="resultWindow">
         <div class="panel-header">
           <h2>Prévia do Post (1080×1080)</h2>
-          <button class="win-btn" type="button" id="refreshBtn" title="Sortear outra frase">↻ Sortear outro</button>
+          <button class="flora-btn" type="button" id="refreshBtn" title="Sortear outra frase">↻ Sortear outro</button>
         </div>
 
         <div class="empty-state" id="emptyState">
@@ -583,8 +588,8 @@
         </div>
 
         <div class="tabs">
-          <button class="win-btn tab-btn active" type="button" id="tabCard">🖼️ Cartão Visual</button>
-          <button class="win-btn tab-btn" type="button" id="tabText">💬 Apenas Texto</button>
+          <button class="flora-btn tab-btn active" type="button" id="tabCard">🖼️ Cartão Visual</button>
+          <button class="flora-btn tab-btn" type="button" id="tabText">💬 Apenas Texto</button>
         </div>
 
         <div class="canvas-wrap" id="cardWrap">
@@ -608,13 +613,13 @@
               <option value="5">5 memes</option>
             </select>
           </label>
-          <button class="win-btn" type="button" id="otherPhraseBtn">Outras frases</button>
+          <button class="flora-btn" type="button" id="otherPhraseBtn">Outras frases</button>
         </div>
 
         <div class="action-bar">
-          <button class="win-btn primary" type="button" id="copyBtn">📋 Copiar Texto</button>
-          <button class="win-btn pink" type="button" id="downloadBtn">⬇️ Baixar Post (.PNG)</button>
-          <button class="win-btn" type="button" id="retryBtn">🔄 Outro Meme</button>
+          <button class="flora-btn primary" type="button" id="copyBtn">📋 Copiar Texto</button>
+          <button class="flora-btn pink" type="button" id="downloadBtn">⬇️ Baixar Post (.PNG)</button>
+          <button class="flora-btn" type="button" id="retryBtn">🔄 Outro Meme</button>
         </div>
         </div>
       </section>
@@ -943,11 +948,11 @@ let state = {
   lastMeter: 3
 };
 
-const HISTORY_KEY = "enf2000_history_v1";
+const FLORA_2000_REGISTROS = "flora2000_posts_v1";
 
 const el = (id) => document.getElementById(id);
 
-function initCategories() {
+function carregarTemasFlora() {
   const grid = el("catGrid");
   if (!grid) return;
   grid.innerHTML = "";
@@ -961,8 +966,8 @@ function initCategories() {
         <p class="cat-desc">${c.desc}</p>
       </div>
       <div class="cat-actions">
-        <button class="win-btn" type="button" data-cat="${c.id}" data-mode="quick">Rápido</button>
-        <button class="win-btn" type="button" data-cat="${c.id}" data-mode="adv">Avançado</button>
+        <button class="flora-btn" type="button" data-cat="${c.id}" data-mode="quick">Rápido</button>
+        <button class="flora-btn" type="button" data-cat="${c.id}" data-mode="adv">Avançado</button>
       </div>
     `;
     grid.appendChild(card);
@@ -972,25 +977,25 @@ function initCategories() {
     btn.addEventListener("click", () => {
       state.category = btn.dataset.cat;
       state.advanced = btn.dataset.mode === "adv";
-      syncUI();
+      sincronizarInterfaceFlora();
       el("formPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   });
 }
 
-function syncUI() {
+function sincronizarInterfaceFlora() {
   document.querySelectorAll(".cat-card").forEach((c, idx) => {
     c.classList.toggle("active", CATEGORIES[idx].id === state.category);
   });
   const cat = CATEGORIES.find((c) => c.id === state.category);
-  el("formHeading").textContent = `${state.advanced ? "Modo Avançado" : "Setup Rápido"} — ${cat.name}`;
+  el("formHeading").textContent = `${state.advanced ? "Modo Avançado" : "Ficha de Plantão"} — ${cat.name}`;
   el("toggleModeBtn").textContent = state.advanced ? "Voltar ao Modo Rápido" : "Ir para Modo Avançado";
   el("advancedBox").classList.toggle("show", state.advanced);
-  if (el("ieAddress")) el("ieAddress").textContent = `http://enfermagem2000.local/cartao/${state.category}`;
+  
   if (el("occasionSelect")) el("occasionSelect").value = state.category;
 }
 
-function calcMeter(vibe, intimacy, hasJoke) {
+function calcularTermometroPlantao(vibe, intimacy, hasJoke) {
   let score = 3;
   if (vibe === "meme") score = 5;
   if (vibe === "motivacional") score = 2;
@@ -1001,7 +1006,7 @@ function calcMeter(vibe, intimacy, hasJoke) {
   return Math.max(1, Math.min(10, score));
 }
 
-function meterText(score) {
+function textoTermometroPlantao(score) {
   if (score <= 3) return `${score}/10 Paz e hidratação em dia`;
   if (score <= 5) return `${score}/10 Sobrevivendo com café`;
   if (score <= 7) return `${score}/10 Rindo para não chorar`;
@@ -1009,12 +1014,12 @@ function meterText(score) {
   return `${score}/10 Recomendado: café + abraço urgente`;
 }
 
-function showResultArea() {
+function exibirAreaResultadoFlora() {
   if (el("emptyState")) el("emptyState").style.display = "none";
   if (el("resultContent")) el("resultContent").classList.add("show");
 }
 
-function buildMessage(saveToHistory = false) {
+function montarCartaoFlora(saveToHistory = false) {
   const rawName = el("targetName").value.trim();
   if (!rawName && saveToHistory) {
     el("nameError").classList.add("show");
@@ -1045,10 +1050,10 @@ function buildMessage(saveToHistory = false) {
   const memePack = MEME_PACKS[memeKey];
   const memeReaction = memePack ? memePack.reactions[state.phraseIndex % memePack.reactions.length] : "";
 
-  const meter = calcMeter(vibe, intimacy, Boolean(joke));
+  const meter = calcularTermometroPlantao(vibe, intimacy, Boolean(joke));
   state.lastMeter = meter;
   el("meterFill").style.width = `${meter * 10}%`;
-  el("meterLabel").textContent = meterText(meter);
+  el("meterLabel").textContent = textoTermometroPlantao(meter);
 
   const lines = [
     `Para: ${name} (${sector})`,
@@ -1065,8 +1070,8 @@ function buildMessage(saveToHistory = false) {
   state.lastText = lines.join("\n");
   el("textPreview").textContent = state.lastText;
 
-  showResultArea();
-  drawCard({ name, sector, catName: cat.name, shift, phrase, joke, stickers: chosenStickers, memeKey, memePack, memeReaction });
+  exibirAreaResultadoFlora();
+  desenharPostFlora({ name, sector, catName: cat.name, shift, phrase, joke, stickers: chosenStickers, memeKey, memePack, memeReaction });
 
   if (saveToHistory) {
     pushHistory({ name, sector, catName: cat.name, phrase, meter });
@@ -1114,7 +1119,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   return out.length;
 }
 
-function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction }) {
+function desenharPostFlora({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction }) {
   const canvas = el("cardCanvas");
   const ctx = canvas.getContext("2d");
   const W = canvas.width;
@@ -1455,7 +1460,7 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
     if (activeImg.complete && activeImg.naturalWidth > 0 && (!secondImg || (secondImg.complete && secondImg.naturalWidth > 0))) {
       drawBoth();
     } else {
-      const rerender = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
+      const rerender = () => desenharPostFlora({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
       if (!activeImg.complete || activeImg.naturalWidth === 0) activeImg.onload = rerender;
       if (secondImg && (!secondImg.complete || secondImg.naturalWidth === 0)) secondImg.onload = rerender;
     }
@@ -1479,14 +1484,14 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
 }
 
 function loadHistory() {
-  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+  try { return JSON.parse(localStorage.getItem(FLORA_2000_REGISTROS) || "[]"); }
   catch { return []; }
 }
 
 function pushHistory(item) {
   const list = loadHistory();
   list.unshift({ ...item, time: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) });
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 10)));
+  localStorage.setItem(FLORA_2000_REGISTROS, JSON.stringify(list.slice(0, 10)));
   renderHistory();
 }
 
@@ -1512,11 +1517,11 @@ function renderHistory() {
 // Events
 el("toggleModeBtn").addEventListener("click", () => {
   state.advanced = !state.advanced;
-  syncUI();
+  sincronizarInterfaceFlora();
 });
 
 el("generateBtn").addEventListener("click", () => {
-  buildMessage(true);
+  montarCartaoFlora(true);
   el("resultWindow").scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
 
@@ -1525,26 +1530,26 @@ el("surpriseBtn").addEventListener("click", () => {
   state.category = randomCat;
   state.phraseIndex = Math.floor(Math.random() * 10);
   if (!el("targetName").value.trim()) el("targetName").value = "Galera da Enfermagem";
-  syncUI();
-  buildMessage(true);
+  sincronizarInterfaceFlora();
+  montarCartaoFlora(true);
 });
 
 el("otherPhraseBtn").addEventListener("click", () => {
   state.phraseIndex += 1;
-  buildMessage(false);
+  montarCartaoFlora(false);
 });
 el("refreshBtn").addEventListener("click", () => {
   state.phraseIndex += 1;
-  buildMessage(false);
+  montarCartaoFlora(false);
 });
 el("retryBtn").addEventListener("click", () => {
   state.phraseIndex += 1;
-  buildMessage(false);
+  montarCartaoFlora(false);
 });
 
-el("occasionSelect").addEventListener("change", () => { state.category = el("occasionSelect").value; state.phraseIndex = 0; syncUI(); if (el("resultContent") && el("resultContent").classList.contains("show")) buildMessage(false); });
-el("templateSelect").addEventListener("change", () => buildMessage(false));
-el("stickerSelect").addEventListener("change", () => buildMessage(false));
+el("occasionSelect").addEventListener("change", () => { state.category = el("occasionSelect").value; state.phraseIndex = 0; sincronizarInterfaceFlora(); if (el("resultContent") && el("resultContent").classList.contains("show")) montarCartaoFlora(false); });
+el("templateSelect").addEventListener("change", () => montarCartaoFlora(false));
+el("stickerSelect").addEventListener("change", () => montarCartaoFlora(false));
 
 el("tabCard").addEventListener("click", () => {
   el("tabCard").classList.add("active");
@@ -1578,7 +1583,7 @@ el("downloadBtn").addEventListener("click", () => {
 });
 
 if (el("clearHistoryBtn")) el("clearHistoryBtn").addEventListener("click", () => {
-  localStorage.removeItem(HISTORY_KEY);
+  localStorage.removeItem(FLORA_2000_REGISTROS);
   renderHistory();
 });
 
@@ -1588,13 +1593,13 @@ el("resetAllBtn").addEventListener("click", () => {
   state.category = "trabalho";
   state.advanced = false;
   state.phraseIndex = 0;
-  syncUI();
+  sincronizarInterfaceFlora();
   if (el("emptyState")) el("emptyState").style.display = "block";
   if (el("resultContent")) el("resultContent").classList.remove("show");
 });
 
 
-function initFloatingMemes() {
+function iniciarMuralFlutuanteFlora() {
   const layer = el("floatingLayer");
   if (!layer || !USER_MEMES.length) return;
   layer.innerHTML = "";
@@ -1638,10 +1643,10 @@ function initFloatingMemes() {
 }
 
 // Init
-initFloatingMemes();
+iniciarMuralFlutuanteFlora();
 el("todayPill").textContent = "Hoje: " + new Date().toLocaleDateString("pt-BR");
-initCategories();
-syncUI();
+carregarTemasFlora();
+sincronizarInterfaceFlora();
 renderHistory();
 </script>
 </body>
