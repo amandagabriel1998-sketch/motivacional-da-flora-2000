@@ -6,18 +6,19 @@
 <title>MOTIVACIONAL DA FLORA 2000</title>
 <style>
   :root {
-    --win-bg: #c0c0c0;
-    --win-light: #ffffff;
-    --win-shadow: #808080;
-    --win-dark: #404040;
-    --win-blue: #000080;
-    --win-blue-2: #1084d0;
-    --teal-bg: #008080;
-    --cream: #f4efe6;
-    --ink: #111111;
-    --accent-orange: #b44300;
-    --accent-teal: #0b6e6e;
-    --accent-pink: #b0175c;
+    --ink: #18181b;
+    --bg-a: #ffe5f1;
+    --bg-b: #e0f7fa;
+    --bg-c: #fff8d6;
+    --card: #ffffff;
+    --pink: #ff2e88;
+    --teal: #00a896;
+    --purple: #7b2cbf;
+    --yellow: #ffbe0b;
+    --border: 3px solid #18181b;
+    --shadow: 5px 5px 0 #18181b;
+    --shadow-sm: 3px 3px 0 #18181b;
+    --radius: 18px;
   }
 
   * { box-sizing: border-box; }
@@ -25,411 +26,13 @@
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: "MS Sans Serif", "Segoe UI", Tahoma, Arial, sans-serif;
-    background: linear-gradient(135deg, #007d7d 0%, #005b66 55%, #0a3c4a 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-c) 50%, var(--bg-b) 100%);
     color: var(--ink);
-    padding: 16px;
+    padding: 20px 14px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-
-  /* Classic Win98 borders */
-  .bevel-out {
-    background: var(--win-bg);
-    border-top: 2px solid var(--win-light);
-    border-left: 2px solid var(--win-light);
-    border-right: 2px solid var(--win-dark);
-    border-bottom: 2px solid var(--win-dark);
-    box-shadow: inset -1px -1px 0 var(--win-shadow), inset 1px 1px 0 #dfdfdf;
-  }
-
-  .bevel-in {
-    background: #fff;
-    border-top: 2px solid var(--win-shadow);
-    border-left: 2px solid var(--win-shadow);
-    border-right: 2px solid var(--win-light);
-    border-bottom: 2px solid var(--win-light);
-    box-shadow: inset 1px 1px 0 var(--win-dark);
-  }
-
-  .win-btn {
-    background: var(--win-bg);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 6px 12px;
-    cursor: pointer;
-    border-top: 2px solid var(--win-light);
-    border-left: 2px solid var(--win-light);
-    border-right: 2px solid var(--win-dark);
-    border-bottom: 2px solid var(--win-dark);
-    box-shadow: inset -1px -1px 0 var(--win-shadow);
-  }
-  .win-btn:hover { background: #cfcfcf; }
-  .win-btn:active {
-    border-top: 2px solid var(--win-dark);
-    border-left: 2px solid var(--win-dark);
-    border-right: 2px solid var(--win-light);
-    border-bottom: 2px solid var(--win-light);
-    transform: translate(1px, 1px);
-  }
-  .win-btn:focus-visible { outline: 2px dotted #000; outline-offset: -4px; }
-
-  .win-btn.primary {
-    background: linear-gradient(90deg, #000080, #1055a5);
-    color: #fff;
-    border-color: #6ca6ff #000040 #000040 #6ca6ff;
-  }
-  .win-btn.primary:hover {
-    background: linear-gradient(90deg, #0e1e9e, #1668c7);
-  }
-  .win-btn.pink {
-    background: linear-gradient(90deg, #8b104e, #b52462);
-    color: #fff;
-    border-color: #ff9bc4 #4a0628 #4a0628 #ff9bc4;
-  }
-
-  .window {
-    width: 100%;
-    max-width: 920px;
-    margin-bottom: 14px;
-  }
-
-  .titlebar {
-    background: linear-gradient(90deg, var(--win-blue), var(--win-blue-2));
-    color: #fff;
-    padding: 5px 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.2px;
-  }
-  .titlebar-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .titlebar-controls {
-    display: flex;
-    gap: 3px;
-    flex-shrink: 0;
-  }
-  .ctrl-btn {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    font-size: 11px;
-    line-height: 14px;
-    text-align: center;
-    background: var(--win-bg);
-    color: var(--ink);
-    border-top: 2px solid var(--win-light);
-    border-left: 2px solid var(--win-light);
-    border-right: 2px solid var(--win-dark);
-    border-bottom: 2px solid var(--win-dark);
-    cursor: pointer;
-    font-weight: 700;
-  }
-  .ctrl-btn[disabled] {
-    color: #666;
-    cursor: default;
-  }
-
-  .win-body { padding: 14px; }
-
-  .hero {
-    background: var(--cream);
-    padding: 14px 16px;
-    margin-bottom: 14px;
-    border: 2px solid var(--win-shadow);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .hero h1 {
-    margin: 0 0 4px 0;
-    font-size: 20px;
-    color: var(--win-blue);
-  }
-  .hero p {
-    margin: 0;
-    font-size: 13px;
-    color: #2b2b2b;
-  }
-  .status-pill {
-    background: #e6f7f7;
-    border: 2px solid var(--accent-teal);
-    color: #064747;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-  }
-
-  /* Category Grid */
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .cat-card {
-    background: #fff;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-top: 2px solid var(--win-light);
-    border-left: 2px solid var(--win-light);
-    border-right: 2px solid var(--win-dark);
-    border-bottom: 2px solid var(--win-dark);
-    transition: transform 0.1s ease;
-  }
-  .cat-card.active {
-    background: #eef6ff;
-    outline: 3px solid var(--win-blue);
-    outline-offset: -3px;
-  }
-  .cat-emoji { font-size: 26px; margin-bottom: 4px; }
-  .cat-title { font-size: 15px; font-weight: 700; color: var(--win-blue); margin: 0 0 4px; }
-  .cat-desc { font-size: 12px; color: #333; margin: 0 0 10px; flex: 1; line-height: 1.35; }
-  .cat-actions { display: flex; gap: 6px; }
-  .cat-actions .win-btn { flex: 1; font-size: 12px; padding: 5px 6px; }
-
-  /* Form Panel */
-  .panel {
-    background: var(--cream);
-    padding: 14px;
-    border: 2px solid var(--win-shadow);
-    margin-bottom: 14px;
-  }
-  .panel-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #b5afa4;
-  }
-  .panel-header h2 {
-    margin: 0;
-    font-size: 16px;
-    color: var(--accent-orange);
-  }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-  }
-  .field label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: #111;
-  }
-  .field input, .field select {
-    width: 100%;
-    font-family: inherit;
-    font-size: 13px;
-    padding: 6px 8px;
-    color: #111;
-    background: #fff;
-    border-top: 2px solid var(--win-shadow);
-    border-left: 2px solid var(--win-shadow);
-    border-right: 2px solid var(--win-light);
-    border-bottom: 2px solid var(--win-light);
-  }
-  .field-error {
-    color: #b00020;
-    font-size: 12px;
-    font-weight: 700;
-    margin-top: 4px;
-    display: none;
-  }
-  .field-error.show { display: block; }
-  .input-invalid { outline: 2px solid #b00020; }
-
-  .advanced-box {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px dashed #8c8478;
-    display: none;
-  }
-  .advanced-box.show { display: block; }
-
-  .form-footer {
-    margin-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  /* Result Browser Window */
-  .ie-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    padding: 6px 8px;
-    background: var(--win-bg);
-    border-bottom: 1px solid var(--win-shadow);
-  }
-  .ie-address {
-    flex: 1;
-    min-width: 180px;
-    font-size: 12px;
-    padding: 3px 8px;
-    background: #fff;
-    color: #222;
-    font-family: "Courier New", monospace;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .meter-bar {
-    background: #1a1a1a;
-    color: #fff;
-    padding: 8px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    margin-bottom: 12px;
-  }
-  .meter-track {
-    flex: 1;
-    min-width: 120px;
-    height: 12px;
-    background: #3b3b3b;
-    border: 1px solid #888;
-    overflow: hidden;
-  }
-  .meter-fill {
-    height: 100%;
-    width: 40%;
-    background: linear-gradient(90deg, #27c93f, #ffbd2e, #ff3b30);
-    transition: width 0.25s ease;
-  }
-
-  .tabs {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .tab-btn {
-    font-size: 12px;
-    padding: 5px 12px;
-  }
-  .tab-btn.active {
-    background: #fff;
-    border-bottom-color: #fff;
-    color: var(--win-blue);
-  }
-
-  .canvas-wrap {
-    display: flex;
-    justify-content: center;
-    background: #e9e9e9;
-    padding: 12px;
-    border: 2px solid var(--win-shadow);
-  }
-  canvas#cardCanvas {
-    width: 100%;
-    max-width: 460px;
-    height: auto;
-    border: 2px solid #222;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-  }
-
-  .text-preview {
-    background: #fff;
-    border: 2px solid var(--win-shadow);
-    padding: 16px;
-    font-size: 15px;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    display: none;
-  }
-  .text-preview.show { display: block; }
-
-  .custom-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    margin-top: 12px;
-    padding: 10px;
-    background: #efefef;
-    border: 1px solid #999;
-    font-size: 12px;
-  }
-  .custom-bar label { font-weight: 700; display: flex; align-items: center; gap: 5px; }
-  .custom-bar select { font-size: 12px; padding: 3px 6px; }
-
-  .action-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .history-list {
-    max-height: 190px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .history-item {
-    background: #fff;
-    border: 1px solid #999;
-    padding: 8px 10px;
-    font-size: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .history-item strong { color: var(--win-blue); }
-  .history-meta { color: #555; font-size: 11px; margin-top: 2px; }
-
-  .taskbar {
-    width: 100%;
-    max-width: 920px;
-    padding: 4px 8px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-  }
-
-  @media (max-width: 480px) {
-    body { padding: 8px; }
-    .win-body { padding: 10px; }
-    .hero h1 { font-size: 17px; }
-    .cat-grid { grid-template-columns: 1fr 1fr; }
-    .cat-card { padding: 10px; }
   }
 
   /* Floating creative meme background */
@@ -442,30 +45,327 @@
   }
   .float-meme {
     position: absolute;
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     object-fit: cover;
-    border-radius: 14px;
-    border: 4px solid #fff;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    border-radius: 18px;
+    border: 3px solid #18181b;
+    box-shadow: 4px 4px 0 rgba(24,24,27,0.35);
     opacity: 0.28;
     animation: floatDrift 12s ease-in-out infinite;
   }
-  .float-meme.f1 { top: 6%; left: 2%; animation-duration: 13s; transform: rotate(-10deg); }
-  .float-meme.f2 { top: 14%; right: 2%; animation-duration: 15s; animation-delay: -2s; transform: rotate(9deg); }
-  .float-meme.f3 { bottom: 18%; left: 1.5%; animation-duration: 14s; animation-delay: -4s; transform: rotate(7deg); }
-  .float-meme.f4 { bottom: 12%; right: 2%; animation-duration: 16s; animation-delay: -1s; transform: rotate(-8deg); }
-  .float-meme.f5 { top: 48%; left: 0.5%; animation-duration: 17s; animation-delay: -6s; transform: rotate(-6deg); }
-  .float-meme.f6 { top: 52%; right: 0.5%; animation-duration: 18s; animation-delay: -3s; transform: rotate(11deg); }
   @keyframes floatDrift {
     0%, 100% { transform: translateY(0px) rotate(-6deg); }
     50% { transform: translateY(-22px) rotate(6deg); }
   }
-  .window, .taskbar { position: relative; z-index: 1; }
   @media (max-width: 720px) {
-    .float-meme { width: 68px; height: 68px; opacity: 0.2; }
+    .float-meme { width: 62px; height: 62px; opacity: 0.18; }
   }
 
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  /* Modern Pop Header */
+  .hero {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 4px 0;
+    font-size: clamp(22px, 3.2vw, 32px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 14px;
+    color: #3f3f46;
+    font-weight: 500;
+  }
+  .status-pill {
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  /* Category Pills */
+  .cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .cat-card {
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 140px;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .cat-card:hover { transform: translateY(-2px); }
+  .cat-card.active {
+    background: #18181b;
+    color: #fff;
+  }
+  .cat-card.active .cat-title { color: var(--yellow); }
+  .cat-card.active .cat-desc { color: #e4e4e7; }
+  .cat-emoji { font-size: 22px; }
+  .cat-title { font-size: 14px; font-weight: 800; margin: 0; color: var(--ink); }
+  .cat-desc { font-size: 11px; color: #52525b; margin: 0; line-height: 1.3; flex: 1; }
+  .cat-actions { display: flex; gap: 6px; margin-top: 4px; }
+  .cat-actions .win-btn { flex: 1; font-size: 11px; padding: 5px 8px; }
+
+  /* Two-column Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+
+  /* Cards / Panels */
+  .panel {
+    background: var(--card);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #d4d4d8;
+  }
+  .panel-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  /* Modern Buttons */
+  .win-btn {
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: 2.5px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .win-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .win-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .win-btn.primary { background: var(--teal); color: #fff; }
+  .win-btn.pink { background: var(--pink); color: #fff; }
+  .win-btn.tab-btn.active { background: var(--yellow); color: var(--ink); }
+
+  /* Form fields */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #18181b;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .field input, .field select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    color: var(--ink);
+    background: #fafafa;
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus {
+    background: #fff;
+    border-color: var(--pink);
+  }
+  .field-error { color: #b00020; font-size: 12px; font-weight: 700; margin-top: 4px; display: none; }
+  .field-error.show { display: block; }
+  .input-invalid { border-color: #b00020 !important; }
+
+  .advanced-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px dashed #d4d4d8;
+    display: none;
+  }
+  .advanced-box.show { display: block; }
+
+  .form-footer {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .form-footer .win-btn { flex: 1; }
+
+  /* Meter */
+  .meter-bar {
+    background: #18181b;
+    color: #fff;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .meter-track {
+    flex: 1;
+    min-width: 100px;
+    height: 12px;
+    background: #3f3f46;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, #00e676, #ffbe0b, #ff2e88);
+    transition: width 0.25s ease;
+  }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .canvas-wrap {
+    display: flex;
+    justify-content: center;
+    background: #f4f4f5;
+    border: 2.5px dashed #a1a1aa;
+    border-radius: 16px;
+    padding: 12px;
+  }
+  canvas#cardCanvas {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    border-radius: 12px;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    background: #fff;
+  }
+  .text-preview {
+    background: #fafafa;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    display: none;
+  }
+  .text-preview.show { display: block; }
+
+  .custom-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+    padding: 12px;
+    background: #f4f4f5;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    font-size: 12px;
+  }
+  .custom-bar label { font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .custom-bar select {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 2px solid var(--ink);
+    background: #fff;
+  }
+  .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .action-bar .win-btn { flex: 1; text-align: center; }
+
+  .history-list { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .history-item {
+    background: #fafafa;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .history-item strong { color: var(--purple); }
+  .history-meta { color: #52525b; font-size: 11px; margin-top: 3px; }
+
+  .footer-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1080px;
+    background: #18181b;
+    color: #fff;
+    border-radius: 16px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
@@ -473,37 +373,30 @@
 <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
 
 
-  <!-- Main App Window -->
-  <div class="window bevel-out">
-    <div class="titlebar">
-      <div class="titlebar-title">
-        <span aria-hidden="true">🩺</span>
-        <span>MOTIVACIONAL DA FLORA 2000</span>
-      </div>
-      <div class="titlebar-controls">
-        <button class="ctrl-btn" type="button" disabled title="Minimizar (decorativo)" aria-label="Minimizar">_</button>
-        <button class="ctrl-btn" type="button" disabled title="Maximizar (decorativo)" aria-label="Maximizar">□</button>
-        <button class="ctrl-btn" type="button" id="resetAllBtn" title="Reiniciar simulador" aria-label="Reiniciar">×</button>
-      </div>
+  <div class="app-shell">
+  <!-- Modern Pop Header -->
+  <header class="hero">
+    <div>
+      <h1>MOTIVACIONAL DA FLORA 2000</h1>
+      <p>Gere memes e frases motivacionais da enfermagem prontos pro feed do Instagram e WhatsApp.</p>
     </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div class="status-pill" id="todayPill">Plantão online</div>
+      <button class="win-btn" type="button" id="resetAllBtn" title="Reiniciar">↺ Reiniciar</button>
+    </div>
+  </header>
 
-    <div class="win-body">
-      <div class="hero">
-        <div>
-          <h1>Central de Memes &amp; Motivação da Enfermagem</h1>
-          <p>Gere cartões retrô e frases prontas para o grupo do plantão, colegas, amor e estudos — sem precisar pensar muito depois das 12h.</p>
-        </div>
-        <div class="status-pill" id="todayPill">Plantão online</div>
-      </div>
+  <!-- Category Pills -->
+  <div class="cat-grid" id="catGrid"></div>
 
-      <!-- 5 Categories -->
-      <div class="cat-grid" id="catGrid"></div>
-
-      <!-- Form -->
-      <div class="panel" id="formPanel">
+  <!-- 2-Column Workspace -->
+  <div class="workspace">
+    <!-- Left: Controls -->
+    <div>
+      <section class="panel" id="formPanel">
         <div class="panel-header">
-          <h2 id="formHeading">Setup Rápido — Trabalho</h2>
-          <button class="win-btn" type="button" id="toggleModeBtn">Ir para Modo Avançado</button>
+          <h2 id="formHeading">Setup Rápido — Bom Dia</h2>
+          <button class="win-btn" type="button" id="toggleModeBtn">Modo Avançado</button>
         </div>
 
         <div class="form-grid">
@@ -520,12 +413,12 @@
             </select>
           </div>
           <div class="field">
-            <label for="targetName">Para quem vai? <span style="color:#b00020">*</span></label>
+            <label for="targetName">Para quem vai? <span style="color:#ff2e88">*</span></label>
             <input type="text" id="targetName" placeholder="Ex.: Galera do Noturno, Prof., Amor..." />
             <div class="field-error" id="nameError">Digite um nome ou grupo para personalizar o cartão.</div>
           </div>
           <div class="field">
-            <label for="sectorSelect">Setor / Contexto:</label>
+            <label for="sectorSelect">Setor / Contexto</label>
             <select id="sectorSelect">
               <option value="Enfermaria">Enfermaria</option>
               <option value="UTI">UTI</option>
@@ -537,7 +430,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="vibeSelect">Vibe Check:</label>
+            <label for="vibeSelect">Vibe Check</label>
             <select id="vibeSelect">
               <option value="meme">Meme sincero do plantão (Humor)</option>
               <option value="motivacional">Motivacional raiz (Acolhimento)</option>
@@ -550,7 +443,7 @@
         <div class="advanced-box" id="advancedBox">
           <div class="form-grid">
             <div class="field">
-              <label for="shiftSelect">Turno:</label>
+              <label for="shiftSelect">Turno</label>
               <select id="shiftSelect">
                 <option value="Plantão Diurno">Plantão Diurno</option>
                 <option value="Plantão Noturno">Plantão Noturno</option>
@@ -560,7 +453,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="intimacySelect">Nível de intimidade:</label>
+              <label for="intimacySelect">Nível de intimidade</label>
               <select id="intimacySelect">
                 <option value="1">Colega novo (educado)</option>
                 <option value="2" selected>Parceiro(a) de plantão</option>
@@ -568,96 +461,87 @@
               </select>
             </div>
             <div class="field">
-              <label for="insideJoke">Piada interna ou recado extra (opcional):</label>
+              <label for="insideJoke">Piada interna ou recado extra (opcional)</label>
               <input type="text" id="insideJoke" placeholder="Ex.: não esquece a garrafa de café!" />
             </div>
           </div>
         </div>
 
         <div class="form-footer">
-          <button class="win-btn primary" type="button" id="generateBtn">Gerar Meme / Frase</button>
-          <button class="win-btn" type="button" id="surpriseBtn">Surpreenda-me</button>
+          <button class="win-btn primary" type="button" id="generateBtn">✨ Gerar Meme / Frase</button>
+          <button class="win-btn pink" type="button" id="surpriseBtn">🎲 Surpreenda-me</button>
         </div>
-      </div>
-
-      <!-- Result IE-style Window -->
-      <div class="bevel-out" id="resultWindow">
-        <div class="titlebar">
-          <div class="titlebar-title">
-            <span aria-hidden="true">🌐</span>
-            <span>Internet Explorer — [Seu Cartão da Enfermagem]</span>
-          </div>
-          <div class="titlebar-controls">
-            <button class="ctrl-btn" type="button" id="refreshBtn" title="Sortear outra frase" aria-label="Atualizar">↻</button>
-          </div>
-        </div>
-        <div class="ie-toolbar">
-          <span style="font-size:12px;font-weight:700;">Endereço:</span>
-          <div class="ie-address bevel-in" id="ieAddress">http://enfermagem2000.local/cartao/trabalho</div>
-        </div>
-
-        <div class="win-body" style="background:#f5f5f5;">
-          <div class="meter-bar">
-            <strong>Medidor de Sanidade no Plantão:</strong>
-            <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
-            <span id="meterLabel">3/10 Sobrevivendo com café</span>
-          </div>
-
-          <div class="tabs">
-            <button class="win-btn tab-btn active" type="button" id="tabCard">Cartão Virtual</button>
-            <button class="win-btn tab-btn" type="button" id="tabText">Apenas Texto</button>
-          </div>
-
-          <div class="canvas-wrap" id="cardWrap">
-            <canvas id="cardCanvas" width="1080" height="1080"></canvas>
-          </div>
-          <div class="text-preview" id="textPreview"></div>
-
-          <div class="custom-bar">
-            <label>Modelo:
-              <select id="templateSelect">
-                <option value="meme">Meme de Página</option>
-                <option value="tia">Cartão de Tia do Plantão</option>
-                <option value="prontuario">Prontuário Motivacional</option>
-                <option value="receituario">Receituário da Alegria</option>
-              </select>
-            </label>
-            <label>Figurinhas:
-              <select id="stickerSelect">
-                <option value="0">Do jeito que tá</option>
-                <option value="1" selected>+1 figurinha</option>
-                <option value="2">+2 figurinhas</option>
-              </select>
-            </label>
-            <button class="win-btn" type="button" id="otherPhraseBtn">Outras frases</button>
-          </div>
-
-          <div class="action-bar">
-            <button class="win-btn primary" type="button" id="copyBtn">Copiar Texto</button>
-            <button class="win-btn pink" type="button" id="downloadBtn">Baixar Post Instagram (.PNG 1080×1080)</button>
-            <button class="win-btn" type="button" id="retryBtn">Retentar Operação</button>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <!-- History -->
-      <div class="panel" style="margin-top:14px; margin-bottom:0;">
+      <section class="panel">
         <div class="panel-header">
-          <h2 style="color:#000080;">Histórico Anti-Esquecimento (salvo neste navegador)</h2>
-          <button class="win-btn" type="button" id="clearHistoryBtn">Limpar histórico</button>
+          <h2>Histórico Salvo</h2>
+          <button class="win-btn" type="button" id="clearHistoryBtn">Limpar</button>
         </div>
         <div class="history-list" id="historyList">
-          <div style="font-size:12px;color:#555;">Nenhum cartão gerado ainda. Gere o primeiro acima!</div>
+          <div style="font-size:12px;color:#52525b;">Nenhum cartão gerado ainda. Gere o primeiro!</div>
         </div>
-      </div>
+      </section>
+    </div>
+
+    <!-- Right: Live Instagram/WhatsApp Card Preview -->
+    <div>
+      <section class="panel" id="resultWindow">
+        <div class="panel-header">
+          <h2>Prévia do Post (1080×1080)</h2>
+          <button class="win-btn" type="button" id="refreshBtn" title="Sortear outra frase">↻ Sortear outro</button>
+        </div>
+
+        <div class="meter-bar">
+          <strong>Sanidade no Plantão:</strong>
+          <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+          <span id="meterLabel">3/10 Sobrevivendo com café</span>
+        </div>
+
+        <div class="tabs">
+          <button class="win-btn tab-btn active" type="button" id="tabCard">🖼️ Cartão Visual</button>
+          <button class="win-btn tab-btn" type="button" id="tabText">💬 Apenas Texto</button>
+        </div>
+
+        <div class="canvas-wrap" id="cardWrap">
+          <canvas id="cardCanvas" width="1080" height="1080"></canvas>
+        </div>
+        <div class="text-preview" id="textPreview"></div>
+
+        <div class="custom-bar">
+          <label>Estilo:
+            <select id="templateSelect">
+              <option value="meme">WordArt Arco-Íris</option>
+              <option value="tia">WordArt Azul 3D</option>
+              <option value="prontuario">Prontuário Clean</option>
+              <option value="receituario">Receituário da Alegria</option>
+            </select>
+          </label>
+          <label>Emojis:
+            <select id="stickerSelect">
+              <option value="0">Poucos</option>
+              <option value="1" selected>Médio</option>
+              <option value="2">Vários</option>
+            </select>
+          </label>
+          <button class="win-btn" type="button" id="otherPhraseBtn">Outras frases</button>
+        </div>
+
+        <div class="action-bar">
+          <button class="win-btn primary" type="button" id="copyBtn">📋 Copiar Texto</button>
+          <button class="win-btn pink" type="button" id="downloadBtn">⬇️ Baixar Post (.PNG)</button>
+          <button class="win-btn" type="button" id="retryBtn">🔄 Outro Meme</button>
+        </div>
+      </section>
     </div>
   </div>
+</div>
 
-  <!-- Taskbar Footer -->
-  <div class="taskbar bevel-out">
-    <span><strong>Iniciar</strong> | MOTIVACIONAL DA FLORA 2000</span>
-    <span><strong>Feito por Enfª Amanda Pimentel</strong></span>
-  </div>
+<footer class="footer-bar">
+  <span>MOTIVACIONAL DA FLORA 2000</span>
+  <span>Feito por Enfª Amanda Pimentel</span>
+</footer>
 
 <script>
 const CATEGORIES = [
@@ -1000,7 +884,7 @@ function syncUI() {
   el("formHeading").textContent = `${state.advanced ? "Modo Avançado" : "Setup Rápido"} — ${cat.name}`;
   el("toggleModeBtn").textContent = state.advanced ? "Voltar ao Modo Rápido" : "Ir para Modo Avançado";
   el("advancedBox").classList.toggle("show", state.advanced);
-  el("ieAddress").textContent = `http://enfermagem2000.local/cartao/${state.category}`;
+  if (el("ieAddress")) el("ieAddress").textContent = `http://enfermagem2000.local/cartao/${state.category}`;
   if (el("occasionSelect")) el("occasionSelect").value = state.category;
 }
 
