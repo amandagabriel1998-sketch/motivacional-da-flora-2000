@@ -27,7 +27,7 @@
     margin: 0;
     min-height: 100vh;
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-c) 50%, var(--bg-b) 100%);
+    background: #ffffff;
     color: var(--ink);
     padding: 20px 14px 40px;
     display: flex;
@@ -51,7 +51,10 @@
     border-radius: 18px;
     border: 3px solid #18181b;
     box-shadow: 4px 4px 0 rgba(24,24,27,0.35);
-    opacity: 0.28;
+    opacity: 0.22;
+    filter: blur(2.5px) saturate(0.95);
+    border-color: rgba(24,24,27,0.18);
+    box-shadow: none;
     animation: floatDrift 12s ease-in-out infinite;
   }
   @keyframes floatDrift {
@@ -591,10 +594,10 @@
         <div class="custom-bar">
           <label>Estilo:
             <select id="templateSelect">
-              <option value="meme">WordArt Arco-Íris</option>
-              <option value="tia">WordArt Azul 3D</option>
-              <option value="prontuario">Prontuário Clean</option>
-              <option value="receituario">Receituário da Alegria</option>
+              <option value="meme">WordArt Arco-Íris 3D (Impact)</option>
+              <option value="tia">WordArt Azul 3D (Clássico)</option>
+              <option value="prontuario">WordArt Rosa Choque 3D (Divertido)</option>
+              <option value="receituario">WordArt Dourado 3D (Retro)</option>
             </select>
           </label>
           <label>Emojis:
@@ -822,10 +825,10 @@ const STICKERS = {
 };
 
 const TEMPLATES = {
-  meme: { bg1: "#122452", bg2: "#2c5aa0", text: "#ffffff", box: "rgba(0,0,0,0.68)", accent: "#ffd43b" },
-  tia: { bg1: "#ffe8f2", bg2: "#fff6cc", text: "#4a1130", box: "rgba(255,255,255,0.93)", accent: "#c2185b" },
-  prontuario: { bg1: "#e8f5f5", bg2: "#ffffff", text: "#0c3538", box: "rgba(255,255,255,0.95)", accent: "#00695c" },
-  receituario: { bg1: "#f9f6ee", bg2: "#efe6d0", text: "#1e293b", box: "rgba(255,255,255,0.95)", accent: "#1d4ed8" }
+  meme: { bg1: "#ffffff", bg2: "#ffffff", text: "#111111", box: "rgba(255,255,255,0.72)", accent: "#ff2e88" },
+  tia: { bg1: "#ffffff", bg2: "#ffffff", text: "#001f7a", box: "rgba(255,255,255,0.72)", accent: "#0074e4" },
+  prontuario: { bg1: "#ffffff", bg2: "#ffffff", text: "#9d174d", box: "rgba(255,255,255,0.72)", accent: "#ec4899" },
+  receituario: { bg1: "#ffffff", bg2: "#ffffff", text: "#78350f", box: "rgba(255,255,255,0.72)", accent: "#f59e0b" }
 };
 
 const MEME_PACKS = {
@@ -1113,16 +1116,32 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // Creative faded background meme watermark
+  // Smoky white background with Flork + other memes esfumados behind
   const activeImg = userMemeImgs[currentUserMemeIdx] || imageCache[memeKey];
-  if (memePack && activeImg && activeImg.complete && activeImg.naturalWidth > 0) {
-    ctx.save();
-    ctx.globalAlpha = 0.14;
-    ctx.drawImage(activeImg, -40, -40, 460, 460);
-    ctx.drawImage(activeImg, W - 420, H - 420, 460, 460);
-    ctx.drawImage(activeImg, W / 2 - 220, H / 2 - 220, 440, 440);
-    ctx.restore();
-  }
+  ctx.save();
+  try { ctx.filter = "blur(6px)"; } catch (e) {}
+  ctx.globalAlpha = 0.22;
+  const bgPicks = [
+    userMemeImgs[currentUserMemeIdx],
+    userMemeImgs[userMemeImgs.length - 1], // Flork
+    userMemeImgs[userMemeImgs.length - 2], // Flork
+    userMemeImgs[userMemeImgs.length - 3], // Flork
+    userMemeImgs[(currentUserMemeIdx + 7) % userMemeImgs.length]
+  ].filter(Boolean);
+  const bgSpots = [
+    [-30, -30, 380, 380],
+    [W - 350, -30, 380, 380],
+    [-30, H - 350, 380, 380],
+    [W - 350, H - 350, 380, 380],
+    [W / 2 - 220, H / 2 - 220, 440, 440]
+  ];
+  bgSpots.forEach((sp, i) => {
+    const im = bgPicks[i % bgPicks.length];
+    if (im && im.complete && im.naturalWidth > 0) {
+      ctx.drawImage(im, sp[0], sp[1], sp[2], sp[3]);
+    }
+  });
+  ctx.restore();
 
   // Border frame
   ctx.strokeStyle = tpl.accent;
@@ -1156,44 +1175,91 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
   ctx.lineTo(W - 110, 214);
   ctx.stroke();
 
-  // Ultra-readable classic meme typography (sharp, crisp, high contrast)
+  // True 3D WordArt Typography with diverse fonts per style!
   ctx.save();
-  ctx.font = "900 42px 'Arial Black', 'Impact', Arial, sans-serif";
   ctx.lineJoin = "round";
   ctx.miterLimit = 2;
-  ctx.shadowColor = "transparent";
-  ctx.shadowBlur = 0;
+
+  let fontSpec = "900 44px 'Impact', 'Arial Black', Arial, sans-serif";
+  let depthColor = "#111111";
+  let strokeColor = "#111111";
+  let fillStyleObj;
 
   if (tplKey === "meme") {
-    // Classic rainbow WordArt with crisp black outline
-    const waGrad = ctx.createLinearGradient(120, 240, W - 120, 420);
-    waGrad.addColorStop(0.0, "#ff2a85");
-    waGrad.addColorStop(0.25, "#ff9900");
-    waGrad.addColorStop(0.5, "#ffe600");
-    waGrad.addColorStop(0.75, "#00e676");
-    waGrad.addColorStop(1.0, "#00b0ff");
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = "#000000";
-    ctx.fillStyle = waGrad;
+    fontSpec = "900 44px 'Impact', 'Arial Black', Arial, sans-serif";
+    const g = ctx.createLinearGradient(120, 240, W - 120, 440);
+    g.addColorStop(0.0, "#ff006e");
+    g.addColorStop(0.25, "#ff7b00");
+    g.addColorStop(0.5, "#ffea00");
+    g.addColorStop(0.75, "#00c853");
+    g.addColorStop(1.0, "#0091ea");
+    fillStyleObj = g;
+    strokeColor = "#000000";
+    depthColor = "#222222";
   } else if (tplKey === "tia") {
-    // Retro 3D blue WordArt gradient (inspired by classic Word 97/2000)
-    const waBlue = ctx.createLinearGradient(0, 240, 0, 420);
-    waBlue.addColorStop(0.0, "#001f7a");
-    waBlue.addColorStop(0.5, "#0074e4");
-    waBlue.addColorStop(1.0, "#00d4ff");
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = "#001040";
-    ctx.fillStyle = waBlue;
+    fontSpec = "900 italic 42px 'Georgia', 'Times New Roman', serif";
+    const g = ctx.createLinearGradient(0, 240, 0, 460);
+    g.addColorStop(0.0, "#001f7a");
+    g.addColorStop(0.5, "#0074e4");
+    g.addColorStop(1.0, "#00e5ff");
+    fillStyleObj = g;
+    strokeColor = "#001040";
+    depthColor = "#0b2a7d";
+  } else if (tplKey === "prontuario") {
+    fontSpec = "900 42px 'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif";
+    const g = ctx.createLinearGradient(120, 240, W - 120, 460);
+    g.addColorStop(0.0, "#ff007f");
+    g.addColorStop(0.5, "#a855f7");
+    g.addColorStop(1.0, "#ec4899");
+    fillStyleObj = g;
+    strokeColor = "#4a044e";
+    depthColor = "#701a75";
   } else {
-    ctx.lineWidth = 0;
-    ctx.strokeStyle = "transparent";
-    ctx.fillStyle = tpl.text;
+    fontSpec = "900 42px 'Trebuchet MS', 'Verdana', Arial, sans-serif";
+    const g = ctx.createLinearGradient(0, 240, 0, 460);
+    g.addColorStop(0.0, "#78350f");
+    g.addColorStop(0.45, "#f59e0b");
+    g.addColorStop(0.7, "#fde047");
+    g.addColorStop(1.0, "#b45309");
+    fillStyleObj = g;
+    strokeColor = "#451a03";
+    depthColor = "#78350f";
   }
 
-  const count = wrapTextBig(ctx, phrase, W / 2, 272, W - 180, 54);
+  ctx.font = fontSpec;
+  const words = phrase.toUpperCase().split(" ");
+  let line = "";
+  const linesOut = [];
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > W - 180 && line) {
+      linesOut.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) linesOut.push(line);
+
+  const lineH = 54;
+  // Draw 3D extruded shadow layers back-to-front
+  ctx.fillStyle = depthColor;
+  for (let d = 5; d >= 1; d--) {
+    linesOut.forEach((l, i) => ctx.fillText(l, W / 2 + d, 272 + i * lineH + d));
+  }
+  // Draw crisp outline + vibrant WordArt fill on top
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = strokeColor;
+  ctx.fillStyle = fillStyleObj;
+  linesOut.forEach((l, i) => {
+    ctx.strokeText(l, W / 2, 272 + i * lineH);
+    ctx.fillText(l, W / 2, 272 + i * lineH);
+  });
+
+  const count = linesOut.length;
   ctx.restore();
 
-  const afterTextY = 284 + count * 54;
+  const afterTextY = 284 + count * lineH;
 
   // Big centered tilted Polaroid meme sticker with masking tape
   const hasMeme = Boolean(memePack && activeImg);
@@ -1397,7 +1463,7 @@ function initFloatingMemes() {
     img.style.height = s.size + "px";
     img.style.animationDuration = s.dur + "s";
     img.style.animationDelay = -(i * 1.1) + "s";
-    img.style.opacity = "0.32";
+    img.style.opacity = "0.22";
     layer.appendChild(img);
   });
 }
