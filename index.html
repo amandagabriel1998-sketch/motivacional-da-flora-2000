@@ -1261,33 +1261,22 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
 
   const afterTextY = 284 + count * lineH;
 
-  // Big centered tilted Polaroid meme sticker with masking tape
+  // Draw meme directly into the image (no Polaroid box, no borders, no tape)
   const hasMeme = Boolean(memePack && activeImg);
   if (hasMeme) {
-    const drawPolaroid = () => {
+    const drawDirectMeme = () => {
+      const targetSize = 400;
+      const drawW = targetSize;
+      const drawH = targetSize;
+      const drawX = (W - drawW) / 2;
+      const centerY = Math.max(afterTextY + 215, 645);
+      const drawY = Math.min(centerY - drawH / 2, 895 - drawH);
       ctx.save();
-      const centerY = Math.max(afterTextY + 215, 650);
-      ctx.translate(W / 2, Math.min(centerY, 690));
-      ctx.rotate(-0.035);
-      // Drop shadow
-      ctx.shadowColor = "rgba(0,0,0,0.68)";
-      ctx.shadowBlur = 22;
-      ctx.shadowOffsetX = 6;
-      ctx.shadowOffsetY = 10;
-      // White Polaroid frame
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(-195, -195, 390, 415);
-      ctx.shadowColor = "transparent";
-      // Meme photo
-      ctx.drawImage(activeImg, -172, -172, 344, 344);
-      // Masking tape strip on top
-      ctx.rotate(0.06);
-      ctx.fillStyle = "rgba(255, 242, 170, 0.88)";
-      ctx.fillRect(-66, -214, 132, 34);
+      ctx.drawImage(activeImg, drawX, drawY, drawW, drawH);
       ctx.restore();
     };
     if (activeImg.complete && activeImg.naturalWidth > 0) {
-      drawPolaroid();
+      drawDirectMeme();
     } else {
       activeImg.onload = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
     }
