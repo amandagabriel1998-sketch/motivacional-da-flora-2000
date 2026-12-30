@@ -1242,24 +1242,26 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
   if (line) linesOut.push(line);
 
   const lineH = 54;
-  // Draw 3D extruded shadow layers back-to-front
+  const totalTextH = linesOut.length * lineH;
+  const startY = (H / 2) - (totalTextH / 2) + (lineH * 0.72);
+  // Draw 3D extruded shadow layers back-to-front (dead center of card)
   ctx.fillStyle = depthColor;
   for (let d = 5; d >= 1; d--) {
-    linesOut.forEach((l, i) => ctx.fillText(l, W / 2 + d, 272 + i * lineH + d));
+    linesOut.forEach((l, i) => ctx.fillText(l, W / 2 + d, startY + i * lineH + d));
   }
   // Draw crisp outline + vibrant WordArt fill on top
   ctx.lineWidth = 6;
   ctx.strokeStyle = strokeColor;
   ctx.fillStyle = fillStyleObj;
   linesOut.forEach((l, i) => {
-    ctx.strokeText(l, W / 2, 272 + i * lineH);
-    ctx.fillText(l, W / 2, 272 + i * lineH);
+    ctx.strokeText(l, W / 2, startY + i * lineH);
+    ctx.fillText(l, W / 2, startY + i * lineH);
   });
 
   const count = linesOut.length;
   ctx.restore();
 
-  const afterTextY = 284 + count * lineH;
+  const afterTextY = startY + count * lineH;
 
   // Draw 2 distinct memes with softly blurred/feathered edges directly into the card
   const hasMeme = Boolean(memePack && activeImg);
@@ -1292,22 +1294,22 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
 
       const layouts = {
         3: [
-          { x: 75, y: Math.min(Math.max(afterTextY + 16, 495), 540), s: 300 },
-          { x: W - 375, y: Math.min(Math.max(afterTextY + 16, 495), 540), s: 300 },
-          { x: (W - 280) / 2, y: Math.min(Math.max(afterTextY + 115, 585), 620), s: 280 }
+          { x: 60, y: 205, s: 230 },
+          { x: W - 290, y: 205, s: 230 },
+          { x: (W - 240) / 2, y: 670, s: 240 }
         ],
         4: [
-          { x: 70, y: 495, s: 250 },
-          { x: W - 320, y: 495, s: 250 },
-          { x: 210, y: 660, s: 240 },
-          { x: W - 450, y: 660, s: 240 }
+          { x: 55, y: 195, s: 220 },
+          { x: W - 275, y: 195, s: 220 },
+          { x: 55, y: 665, s: 220 },
+          { x: W - 275, y: 665, s: 220 }
         ],
         5: [
-          { x: 58, y: 490, s: 225 },
-          { x: (W - 225) / 2, y: 490, s: 225 },
-          { x: W - 283, y: 490, s: 225 },
-          { x: 205, y: 675, s: 225 },
-          { x: W - 430, y: 675, s: 225 }
+          { x: 52, y: 195, s: 205 },
+          { x: W - 257, y: 195, s: 205 },
+          { x: 52, y: 675, s: 205 },
+          { x: (W - 205) / 2, y: 690, s: 205 },
+          { x: W - 257, y: 675, s: 205 }
         ]
       };
 
