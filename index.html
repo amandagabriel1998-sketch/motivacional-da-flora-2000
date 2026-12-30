@@ -366,6 +366,26 @@
     font-size: 13px;
     font-weight: 700;
   }
+
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    background: #fafafa;
+    border: 2.5px dashed #a1a1aa;
+    border-radius: 16px;
+    color: #52525b;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .empty-state .big-icon {
+    font-size: 46px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  #resultContent { display: none; }
+  #resultContent.show { display: block; }
+
 </style>
 </head>
 <body>
@@ -493,6 +513,12 @@
           <button class="win-btn" type="button" id="refreshBtn" title="Sortear outra frase">↻ Sortear outro</button>
         </div>
 
+        <div class="empty-state" id="emptyState">
+          <span class="big-icon" aria-hidden="true">🩺✨</span>
+          Preencha as informações ao lado e clique em<br>
+          <strong>"✨ Gerar Meme / Frase"</strong> para criar seu post!
+        </div>
+        <div id="resultContent">
         <div class="meter-bar">
           <strong>Sanidade no Plantão:</strong>
           <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
@@ -532,6 +558,7 @@
           <button class="win-btn primary" type="button" id="copyBtn">📋 Copiar Texto</button>
           <button class="win-btn pink" type="button" id="downloadBtn">⬇️ Baixar Post (.PNG)</button>
           <button class="win-btn" type="button" id="retryBtn">🔄 Outro Meme</button>
+        </div>
         </div>
       </section>
     </div>
@@ -907,6 +934,11 @@ function meterText(score) {
   return `${score}/10 Recomendado: café + abraço urgente`;
 }
 
+function showResultArea() {
+  if (el("emptyState")) el("emptyState").style.display = "none";
+  if (el("resultContent")) el("resultContent").classList.add("show");
+}
+
 function buildMessage(saveToHistory = false) {
   const rawName = el("targetName").value.trim();
   if (!rawName && saveToHistory) {
@@ -958,6 +990,7 @@ function buildMessage(saveToHistory = false) {
   state.lastText = lines.join("\n");
   el("textPreview").textContent = state.lastText;
 
+  showResultArea();
   drawCard({ name, sector, catName: cat.name, shift, phrase, joke, stickers: chosenStickers, memeKey, memePack, memeReaction });
 
   if (saveToHistory) {
@@ -1214,7 +1247,7 @@ el("retryBtn").addEventListener("click", () => {
   buildMessage(false);
 });
 
-el("occasionSelect").addEventListener("change", () => { state.category = el("occasionSelect").value; state.phraseIndex = 0; syncUI(); buildMessage(false); });
+el("occasionSelect").addEventListener("change", () => { state.category = el("occasionSelect").value; state.phraseIndex = 0; syncUI(); if (el("resultContent") && el("resultContent").classList.contains("show")) buildMessage(false); });
 el("templateSelect").addEventListener("change", () => buildMessage(false));
 el("stickerSelect").addEventListener("change", () => buildMessage(false));
 
@@ -1261,7 +1294,8 @@ el("resetAllBtn").addEventListener("click", () => {
   state.advanced = false;
   state.phraseIndex = 0;
   syncUI();
-  buildMessage(false);
+  if (el("emptyState")) el("emptyState").style.display = "block";
+  if (el("resultContent")) el("resultContent").classList.remove("show");
 });
 
 
@@ -1314,7 +1348,6 @@ el("todayPill").textContent = "Hoje: " + new Date().toLocaleDateString("pt-BR");
 initCategories();
 syncUI();
 renderHistory();
-buildMessage(false);
 </script>
 </body>
 </html>
