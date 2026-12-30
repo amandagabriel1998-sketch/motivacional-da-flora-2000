@@ -1261,24 +1261,47 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
 
   const afterTextY = 284 + count * lineH;
 
-  // Draw meme directly into the image (no Polaroid box, no borders, no tape)
+  // Draw 2 distinct memes with softly blurred/feathered edges directly into the card
   const hasMeme = Boolean(memePack && activeImg);
   if (hasMeme) {
-    const drawDirectMeme = () => {
-      const targetSize = 400;
-      const drawW = targetSize;
-      const drawH = targetSize;
-      const drawX = (W - drawW) / 2;
-      const centerY = Math.max(afterTextY + 215, 645);
-      const drawY = Math.min(centerY - drawH / 2, 895 - drawH);
-      ctx.save();
-      ctx.drawImage(activeImg, drawX, drawY, drawW, drawH);
-      ctx.restore();
+    const secondIdx = (currentUserMemeIdx + 1 + Math.floor(Math.random() * Math.max(1, userMemeImgs.length - 1))) % userMemeImgs.length;
+    const secondImg = userMemeImgs[secondIdx];
+
+    const drawFeathered = (img, x, y, size) => {
+      const off = document.createElement("canvas");
+      off.width = size;
+      off.height = size;
+      const octx = off.getContext("2d");
+      octx.drawImage(img, 0, 0, size, size);
+      octx.globalCompositeOperation = "destination-in";
+      const grad = octx.createRadialGradient(size / 2, size / 2, size * 0.28, size / 2, size / 2, size * 0.52);
+      grad.addColorStop(0, "rgba(0,0,0,1)");
+      grad.addColorStop(0.75, "rgba(0,0,0,0.88)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, size, size);
+      ctx.drawImage(off, x, y);
     };
-    if (activeImg.complete && activeImg.naturalWidth > 0) {
-      drawDirectMeme();
+
+    const drawBoth = () => {
+      const size = 340;
+      const baseY = Math.min(Math.max(afterTextY + 18, 500), 545);
+      // Left meme
+      if (activeImg.complete && activeImg.naturalWidth > 0) {
+        drawFeathered(activeImg, 120, baseY, size);
+      }
+      // Right meme (slightly staggered for a playful collage feel)
+      if (secondImg && secondImg.complete && secondImg.naturalWidth > 0) {
+        drawFeathered(secondImg, W - 120 - size, baseY + 28, size);
+      }
+    };
+
+    if (activeImg.complete && activeImg.naturalWidth > 0 && (!secondImg || (secondImg.complete && secondImg.naturalWidth > 0))) {
+      drawBoth();
     } else {
-      activeImg.onload = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
+      const rerender = () => drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKey, memePack, memeReaction });
+      if (!activeImg.complete || activeImg.naturalWidth === 0) activeImg.onload = rerender;
+      if (secondImg && (!secondImg.complete || secondImg.naturalWidth === 0)) secondImg.onload = rerender;
     }
   }
 
