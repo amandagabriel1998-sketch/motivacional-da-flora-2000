@@ -1306,13 +1306,13 @@ function drawCard({ name, sector, catName, shift, phrase, joke, stickers, memeKe
       const grad = ctx.createLinearGradient(-tok.width / 2, -32, tok.width / 2, 22);
       st.stops.forEach((c, si) => grad.addColorStop(si / Math.max(1, st.stops.length - 1), c));
 
-      const jitterTilt = st.tilt + (Math.random() - 0.5) * 0.06;
-      const jitterY = st.dy + (Math.random() - 0.5) * 10;
+      const jitterTilt = 0;
+      const jitterY = 0;
 
       ctx.save();
       ctx.translate(x + tok.width / 2, y + jitterY);
       ctx.rotate(jitterTilt);
-      ctx.scale(st.scale, st.scale);
+      ctx.scale(1, 1);
       ctx.font = tok.font;
       ctx.textAlign = "center";
       ctx.lineJoin = "round";
